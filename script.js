@@ -1,0 +1,1682 @@
+
+// KIRAEZ - Percentage Calculator
+
+const percentageCard = document.querySelector('[data-tool="percentage"]');
+
+if (percentageCard) {
+  percentageCard.innerHTML = `
+    <div class="tool-icon">%</div>
+    <h3>Percentage Calculator</h3>
+    <p>Calculate a percentage of any number.</p>
+
+    <div class="calculator">
+      <label for="percentage">Percentage (%)</label>
+      <input
+        type="number"
+        id="percentage"
+        placeholder="Example: 20"
+        step="any"
+      >
+
+      <label for="baseNumber">Number</label>
+      <input
+        type="number"
+        id="baseNumber"
+        placeholder="Example: 150"
+        step="any"
+      >
+
+      <button id="calculateBtn" type="button">
+        Calculate
+      </button>
+
+      <div id="result" aria-live="polite">
+        Your result will appear here.
+      </div>
+    </div>
+  `;
+
+  const percentageInput = document.getElementById("percentage");
+  const numberInput = document.getElementById("baseNumber");
+  const calculateBtn = document.getElementById("calculateBtn");
+  const result = document.getElementById("result");
+
+  calculateBtn.addEventListener("click", function () {
+    const percentage = Number(percentageInput.value);
+    const number = Number(numberInput.value);
+
+    if (
+      percentageInput.value.trim() === "" ||
+      numberInput.value.trim() === ""
+    ) {
+      result.textContent = "Please enter both values.";
+      return;
+    }
+
+    const answer = (percentage / 100) * number;
+
+    result.textContent = `${percentage}% of ${number} = ${Number(answer.toFixed(8))}`;
+  });
+}
+
+// KIRAEZ - Discount Calculator
+
+const discountCard = document.querySelector('[data-tool="discount"]');
+
+if (discountCard) {
+  discountCard.innerHTML = `
+    <div class="tool-icon">%</div>
+    <h3>Discount Calculator</h3>
+    <p>Calculate your savings and final price.</p>
+
+    <div class="calculator">
+      <label for="originalPrice">Original Price</label>
+      <input
+        type="number"
+        id="originalPrice"
+        placeholder="Example: 200"
+        min="0"
+        step="any"
+      >
+
+      <label for="discountPercentage">Discount (%)</label>
+      <input
+        type="number"
+        id="discountPercentage"
+        placeholder="Example: 15"
+        min="0"
+        max="100"
+        step="any"
+      >
+
+      <button id="discountBtn" type="button">
+        Calculate Discount
+      </button>
+
+      <div id="discountResult" aria-live="polite">
+        Your result will appear here.
+      </div>
+    </div>
+  `;
+
+  const priceInput = document.getElementById("originalPrice");
+  const discountInput = document.getElementById("discountPercentage");
+  const discountBtn = document.getElementById("discountBtn");
+  const discountResult = document.getElementById("discountResult");
+
+  discountBtn.addEventListener("click", function () {
+    const price = Number(priceInput.value);
+    const discount = Number(discountInput.value);
+
+    if (
+      priceInput.value.trim() === "" ||
+      discountInput.value.trim() === ""
+    ) {
+      discountResult.textContent = "Please enter both values.";
+      return;
+    }
+
+    if (price < 0 || discount < 0 || discount > 100) {
+      discountResult.textContent =
+        "Price must be positive and discount must be between 0% and 100%.";
+      return;
+    }
+
+    const savings = price * (discount / 100);
+    const finalPrice = price - savings;
+
+    discountResult.innerHTML = `
+      <div>Original Price: ${price.toFixed(2)}</div>
+      <div>You Save: ${savings.toFixed(2)}</div>
+      <strong>Final Price: ${finalPrice.toFixed(2)}</strong>
+    `;
+  });
+}
+
+// KIRAEZ - Age Calculator
+
+const ageCard = document.querySelector('[data-tool="age"]');
+
+if (ageCard) {
+  ageCard.innerHTML = `
+    <div class="tool-icon">▦</div>
+    <h3>Age Calculator</h3>
+    <p>Calculate your exact age in years, months and days.</p>
+
+    <div class="calculator">
+      <label for="birthDate">Date of Birth</label>
+      <input type="date" id="birthDate">
+
+      <button id="ageBtn" type="button">
+        Calculate Age
+      </button>
+
+      <div id="ageResult" aria-live="polite">
+        Your age will appear here.
+      </div>
+    </div>
+  `;
+
+  const birthDateInput = document.getElementById("birthDate");
+  const ageBtn = document.getElementById("ageBtn");
+  const ageResult = document.getElementById("ageResult");
+
+  ageBtn.addEventListener("click", function () {
+    if (!birthDateInput.value) {
+      ageResult.textContent = "Please select your date of birth.";
+      return;
+    }
+
+    const [year, month, day] = birthDateInput.value
+      .split("-")
+      .map(Number);
+
+    const birthDate = new Date(year, month - 1, day);
+    const today = new Date();
+
+    // Validate the selected date
+    if (
+      birthDate.getFullYear() !== year ||
+      birthDate.getMonth() !== month - 1 ||
+      birthDate.getDate() !== day
+    ) {
+      ageResult.textContent = "Please enter a valid date.";
+      return;
+    }
+
+    // Remove time for accurate date comparison
+    today.setHours(0, 0, 0, 0);
+
+    if (birthDate > today) {
+      ageResult.textContent = "Date of birth cannot be in the future.";
+      return;
+    }
+
+    let years = today.getFullYear() - year;
+    let months = today.getMonth() - (month - 1);
+    let days = today.getDate() - day;
+
+    if (days < 0) {
+      months--;
+
+      const previousMonthDays = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        0
+      ).getDate();
+
+      days += previousMonthDays;
+    }
+
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    ageResult.innerHTML = `
+      <div>Your Age</div>
+      <strong class="age-number">${years} Years</strong>
+      <div>${months} Months, ${days} Days</div>
+    `;
+  });
+}
+
+// KIRAEZ - Date Difference Calculator
+
+const dateCard = document.querySelector('[data-tool="date-difference"]');
+
+if (dateCard) {
+  dateCard.innerHTML = `
+    <div class="tool-icon">▣</div>
+    <h3>Date Difference</h3>
+    <p>Calculate the time between two dates.</p>
+
+    <div class="calculator">
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate">
+
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate">
+
+      <button id="dateBtn" type="button">
+        Calculate Difference
+      </button>
+
+      <div id="dateResult" aria-live="polite">
+        Your result will appear here.
+      </div>
+    </div>
+  `;
+
+  const startInput = document.getElementById("startDate");
+  const endInput = document.getElementById("endDate");
+  const dateBtn = document.getElementById("dateBtn");
+  const dateResult = document.getElementById("dateResult");
+
+  function parseDate(value) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day));
+  }
+
+  function addMonths(date, months) {
+    const year = date.getUTCFullYear();
+    const month = date.getUTCMonth() + months;
+    const day = date.getUTCDate();
+
+    const target = new Date(Date.UTC(year, month, 1));
+    const lastDay = new Date(Date.UTC(
+      target.getUTCFullYear(),
+      target.getUTCMonth() + 1,
+      0
+    )).getUTCDate();
+
+    target.setUTCDate(Math.min(day, lastDay));
+    return target;
+  }
+
+  dateBtn.addEventListener("click", function () {
+    if (!startInput.value || !endInput.value) {
+      dateResult.textContent = "Please select both dates.";
+      return;
+    }
+
+    const start = parseDate(startInput.value);
+    const end = parseDate(endInput.value);
+
+    if (end < start) {
+      dateResult.textContent =
+        "End Date must be on or after Start Date.";
+      return;
+    }
+
+    const millisecondsPerDay = 86400000;
+    const totalDays = (end - start) / millisecondsPerDay;
+
+    let years = end.getUTCFullYear() - start.getUTCFullYear();
+    let anchor = addMonths(start, years * 12);
+
+    if (anchor > end) {
+      years--;
+      anchor = addMonths(start, years * 12);
+    }
+
+    let months =
+      (end.getUTCFullYear() - anchor.getUTCFullYear()) * 12 +
+      end.getUTCMonth() - anchor.getUTCMonth();
+
+    let monthAnchor = addMonths(anchor, months);
+
+    if (monthAnchor > end) {
+      months--;
+      monthAnchor = addMonths(anchor, months);
+    }
+
+    const days = (end - monthAnchor) / millisecondsPerDay;
+
+    dateResult.innerHTML = `
+      <strong class="date-total">${totalDays} Days</strong>
+      <div>${years} Years, ${months} Months, ${days} Days</div>
+      <small>Start date is not included.</small>
+    `;
+  });
+}
+
+// KIRAEZ - Word Counter
+
+const wordCard = document.querySelector('[data-tool="word-counter"]');
+
+if (wordCard) {
+  wordCard.innerHTML = `
+    <div class="tool-icon">Aa</div>
+    <h3>Word Counter</h3>
+    <p>Count words, characters and sentences instantly.</p>
+
+    <div class="calculator">
+      <label for="wordText">Enter Your Text</label>
+
+      <textarea
+        id="wordText"
+        rows="7"
+        placeholder="Start typing or paste your text here..."
+      ></textarea>
+
+      <div class="word-stats">
+        <div class="word-stat">
+          <strong id="wordCount">0</strong>
+          <span>Words</span>
+        </div>
+
+        <div class="word-stat">
+          <strong id="charCount">0</strong>
+          <span>Characters</span>
+        </div>
+
+        <div class="word-stat">
+          <strong id="charNoSpace">0</strong>
+          <span>No Spaces</span>
+        </div>
+
+        <div class="word-stat">
+          <strong id="sentenceCount">0</strong>
+          <span>Sentences</span>
+        </div>
+
+        <div class="word-stat">
+          <strong id="paragraphCount">0</strong>
+          <span>Paragraphs</span>
+        </div>
+      </div>
+
+      <button id="clearText" type="button">
+        Clear Text
+      </button>
+    </div>
+  `;
+
+  const wordText = document.getElementById("wordText");
+
+  const wordCount = document.getElementById("wordCount");
+  const charCount = document.getElementById("charCount");
+  const charNoSpace = document.getElementById("charNoSpace");
+  const sentenceCount = document.getElementById("sentenceCount");
+  const paragraphCount = document.getElementById("paragraphCount");
+  const clearText = document.getElementById("clearText");
+
+  function updateWordCount() {
+    const text = wordText.value;
+
+    const words = text.trim()
+      ? text.trim().split(/\s+/).length
+      : 0;
+
+    const characters = text.length;
+
+    const charactersWithoutSpaces = text.replace(/\s/g, "").length;
+
+    const sentences = text
+      .split(/[.!?]+/)
+      .filter(sentence => sentence.trim().length > 0)
+      .length;
+
+    const paragraphs = text.trim()
+      ? text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length
+      : 0;
+
+    wordCount.textContent = words;
+    charCount.textContent = characters;
+    charNoSpace.textContent = charactersWithoutSpaces;
+    sentenceCount.textContent = sentences;
+    paragraphCount.textContent = paragraphs;
+  }
+
+  wordText.addEventListener("input", updateWordCount);
+
+  clearText.addEventListener("click", function () {
+    wordText.value = "";
+    updateWordCount();
+    wordText.focus();
+  });
+
+  updateWordCount();
+}
+
+// KIRAEZ - Clear Buttons for All Calculators
+
+function addClearButton(buttonId, inputs, resultId, defaultMessage) {
+  const calculateButton = document.getElementById(buttonId);
+
+  if (!calculateButton) return;
+
+  const clearButton = document.createElement("button");
+
+  clearButton.type = "button";
+  clearButton.id = buttonId + "Clear";
+  clearButton.className = "clear-calculator-btn";
+  clearButton.textContent = "Clear";
+
+  calculateButton.insertAdjacentElement("afterend", clearButton);
+
+  clearButton.addEventListener("click", function () {
+    inputs.forEach(function (inputId) {
+      const input = document.getElementById(inputId);
+      if (input) input.value = "";
+    });
+
+    const result = document.getElementById(resultId);
+
+    if (result) {
+      result.textContent = defaultMessage;
+    }
+  });
+}
+
+// Percentage Calculator
+addClearButton(
+  "calculateBtn",
+  ["percentage", "baseNumber"],
+  "result",
+  "Your result will appear here."
+);
+
+// Discount Calculator
+addClearButton(
+  "discountBtn",
+  ["originalPrice", "discountPercentage"],
+  "discountResult",
+  "Your result will appear here."
+);
+
+// Age Calculator
+addClearButton(
+  "ageBtn",
+  ["birthDate"],
+  "ageResult",
+  "Your age will appear here."
+);
+
+// Date Difference Calculator
+addClearButton(
+  "dateBtn",
+  ["startDate", "endDate"],
+  "dateResult",
+  "Your result will appear here."
+);
+
+// KIRAEZ - Search and Category Filter
+
+const toolSearch = document.getElementById("toolSearch");
+const categoryButtons = document.querySelectorAll(".category-btn");
+const toolCards = document.querySelectorAll(".tool-card");
+const toolGrid = document.querySelector(".tool-grid");
+
+const noToolsMessage = document.createElement("p");
+noToolsMessage.className = "no-tools-message";
+noToolsMessage.textContent = "No tools found. Try another search.";
+
+toolGrid.appendChild(noToolsMessage);
+let selectedCategory = "all";
+
+function filterTools() {
+  const searchValue = toolSearch.value.toLowerCase().trim();
+  let visibleTools = 0;
+
+  toolCards.forEach(function (card) {
+    const title = card.querySelector("h3")?.textContent.toLowerCase() || "";
+    const description = card.querySelector("p")?.textContent.toLowerCase() || "";
+    const category = card.dataset.category || "";
+
+    const matchesSearch = title.split(/\s+/).some(word => word.startsWith(searchValue));
+
+    const matchesCategory =
+      selectedCategory === "all" ||
+      category === selectedCategory;
+
+    const isVisible = matchesSearch && matchesCategory;
+
+card.style.display = isVisible ? "" : "none";
+
+  if (isVisible) {
+    visibleTools++;
+  }
+  });
+
+  noToolsMessage.style.display =
+    visibleTools === 0 ? "block" : "none";
+
+}
+
+if (toolSearch) {
+  toolSearch.addEventListener("input", filterTools);
+}
+
+categoryButtons.forEach(function (button) {
+  button.addEventListener("click", function () {
+    categoryButtons.forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+
+    filterTools();
+  });
+});
+
+
+// KIRAEZ - BMI CALCULATOR
+
+const bmiCard = document.querySelector('[data-tool="bmi"]');
+
+if (bmiCard) {
+  bmiCard.innerHTML = `
+    <div class="tool-icon">⚖️</div>
+    <h3>BMI Calculator</h3>
+    <p>Calculate your Body Mass Index based on height and weight.</p>
+
+    <div class="calculator">
+      <label for="bmiWeight">Weight (kg)</label>
+      <input type="number" id="bmiWeight" placeholder="Example: 70" min="1" step="any">
+
+      <label for="bmiHeight">Height (cm)</label>
+      <input type="number" id="bmiHeight" placeholder="Example: 170" min="1" step="any">
+
+      <button id="bmiCalculate" type="button">Calculate BMI</button>
+      <button id="bmiClear" type="button" class="clear-calculator-btn">Clear</button>
+
+      <div id="bmiResult" aria-live="polite">
+        Your BMI result will appear here.
+      </div>
+    </div>
+  `;
+
+  const weightInput = document.getElementById("bmiWeight");
+  const heightInput = document.getElementById("bmiHeight");
+  const calculateBMI = document.getElementById("bmiCalculate");
+  const clearBMI = document.getElementById("bmiClear");
+  const bmiResult = document.getElementById("bmiResult");
+
+  calculateBMI.addEventListener("click", function () {
+    const weight = Number(weightInput.value);
+    const height = Number(heightInput.value);
+
+    if (
+      weightInput.value.trim() === "" ||
+      heightInput.value.trim() === "" ||
+      weight <= 0 ||
+      height <= 0
+    ) {
+      bmiResult.textContent = "Please enter valid weight and height.";
+      return;
+    }
+
+    const bmi = weight / ((height / 100) ** 2);
+
+    let category = "";
+
+    if (bmi < 18.5) {
+      category = "Underweight";
+    } else if (bmi < 25) {
+      category = "Normal";
+    } else if (bmi < 30) {
+      category = "Overweight";
+    } else {
+      category = "Obese";
+    }
+
+    bmiResult.className = `bmi-result ${category.toLowerCase()}`;
+
+bmiResult.innerHTML = `
+    <strong>Your BMI: ${bmi.toFixed(1)}</strong>
+    <br>
+    Category: ${category}
+`;
+  });
+
+  clearBMI.addEventListener("click", function () {
+    weightInput.value = "";
+    heightInput.value = "";
+
+    bmiResult.className = "bmi-result";
+    bmiResult.textContent = "Your BMI result will appear here.";
+});
+}
+
+
+/* KIRAEZ - UNIT CONVERTER */
+
+const unitCard = document.querySelector('[data-tool="unit-converter"]');
+
+if (unitCard) {
+  unitCard.innerHTML = `
+    <div class="tool-icon">📏</div>
+    <h3>Unit Converter</h3>
+    <p>Convert length, weight and temperature units easily.</p>
+
+    <div class="calculator">
+      <label for="unitType">Conversion Type</label>
+      <select id="unitType">
+        <option value="length">Length</option>
+        <option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+      </select>
+
+      <label for="unitValue">Enter Value</label>
+      <input type="number" id="unitValue" placeholder="Example: 100" step="any">
+
+      <label for="unitFrom">From</label>
+      <select id="unitFrom"></select>
+
+<button id="unitSwap" type="button" class="unit-swap-btn">
+  ⇅ Swap Units
+</button>
+      <label for="unitTo">To</label>
+      <select id="unitTo"></select>
+
+      <button id="unitConvert" type="button">Convert</button>
+      <button id="unitClear" type="button" class="clear-calculator-btn">Clear</button>
+
+      <div id="unitResult" aria-live="polite">
+        Your conversion result will appear here.
+      </div>
+    </div>
+  `;
+
+  const unitType = document.getElementById("unitType");
+  const unitValue = document.getElementById("unitValue");
+  const unitFrom = document.getElementById("unitFrom");
+  const unitTo = document.getElementById("unitTo");
+  const unitSwap = document.getElementById("unitSwap");
+  const unitConvert = document.getElementById("unitConvert");
+  const unitClear = document.getElementById("unitClear");
+  const unitResult = document.getElementById("unitResult");
+
+  const unitOptions = {
+    length: [
+      ["mm", "Millimeter"],
+      ["cm", "Centimeter"],
+      ["m", "Meter"],
+      ["km", "Kilometer"],
+      ["inch", "Inch"],
+      ["ft", "Foot"]
+    ],
+    weight: [
+      ["mg", "Milligram"],
+      ["g", "Gram"],
+      ["kg", "Kilogram"],
+      ["lb", "Pound"],
+      ["oz", "Ounce"]
+    ],
+    temperature: [
+      ["c", "Celsius"],
+      ["f", "Fahrenheit"],
+      ["k", "Kelvin"]
+    ]
+  };
+
+  const unitFactors = {
+    length: {
+      mm: 0.001,
+      cm: 0.01,
+      m: 1,
+      km: 1000,
+      inch: 0.0254,
+      ft: 0.3048
+    },
+    weight: {
+      mg: 0.000001,
+      g: 0.001,
+      kg: 1,
+      lb: 0.45359237,
+      oz: 0.028349523125
+    }
+  };
+
+  function populateUnits() {
+    const options = unitOptions[unitType.value];
+
+    unitFrom.innerHTML = "";
+    unitTo.innerHTML = "";
+
+    options.forEach(function (unit) {
+      const optionFrom = document.createElement("option");
+      optionFrom.value = unit[0];
+      optionFrom.textContent = unit[1];
+
+      const optionTo = document.createElement("option");
+      optionTo.value = unit[0];
+      optionTo.textContent = unit[1];
+
+      unitFrom.appendChild(optionFrom);
+      unitTo.appendChild(optionTo);
+    });
+
+    if (unitType.value === "length") {
+      unitFrom.value = "m";
+      unitTo.value = "cm";
+    } else if (unitType.value === "weight") {
+      unitFrom.value = "kg";
+      unitTo.value = "g";
+    } else {
+      unitFrom.value = "c";
+      unitTo.value = "f";
+    }
+
+    unitResult.className = "unit-result";
+    unitResult.textContent = "Your conversion result will appear here.";
+  }
+
+  function convertTemperature(value, from, to) {
+    let celsius;
+
+    if (from === "c") {
+      celsius = value;
+    } else if (from === "f") {
+      celsius = (value - 32) * 5 / 9;
+    } else {
+      celsius = value - 273.15;
+    }
+
+    if (to === "c") return celsius;
+    if (to === "f") return (celsius * 9 / 5) + 32;
+    return celsius + 273.15;
+  }
+
+  unitType.addEventListener("change", populateUnits);
+  unitSwap.addEventListener("click", function () {
+  const currentFrom = unitFrom.value;
+  const currentTo = unitTo.value;
+
+  unitFrom.value = currentTo;
+  unitTo.value = currentFrom;
+
+  unitResult.className = "unit-result";
+  unitResult.textContent = "Your conversion result will appear here.";
+});
+
+  unitConvert.addEventListener("click", function () {
+    const value = Number(unitValue.value);
+    const from = unitFrom.value;
+    const to = unitTo.value;
+
+    if (unitValue.value.trim() === "" || !Number.isFinite(value)) {
+      unitResult.className = "unit-result";
+      unitResult.textContent = "Please enter a valid value.";
+      return;
+    }
+
+    if (unitType.value === "temperature" && unitFrom.value !== "c" && unitFrom.value !== "f" && unitFrom.value !== "k") {
+      return;
+    }
+
+    if (unitType.value === "temperature" && from === "k" && value < 0) {
+      unitResult.textContent = "Kelvin cannot be negative.";
+      return;
+    }
+
+    let answer;
+
+    if (unitType.value === "temperature") {
+      answer = convertTemperature(value, from, to);
+    } else {
+      answer = value * unitFactors[unitType.value][from] /
+        unitFactors[unitType.value][to];
+    }
+
+    unitResult.className = "unit-result";
+    unitResult.innerHTML = `
+      <strong>${value} ${from} = ${Number(answer.toFixed(6))} ${to}</strong>
+    `;
+  });
+
+  unitClear.addEventListener("click", function () {
+    unitValue.value = "";
+    unitResult.className = "unit-result";
+    unitResult.textContent = "Your conversion result will appear here.";
+  });
+
+  populateUnits();
+}
+
+
+/* KIRAEZ - LOAN CALCULATOR */
+
+const loanCard = document.querySelector('[data-tool="loan"]');
+
+if (loanCard) {
+  loanCard.innerHTML = `
+    <div class="tool-icon">💰</div>
+    <h3>Loan Calculator</h3>
+    <p>Calculate instalments, interest and loan repayment.</p>
+
+    <div class="calculator">
+
+      <label for="loanAmount">Loan Amount</label>
+      <input type="number" id="loanAmount" placeholder="Example: 300000" min="1" step="any">
+
+      <label for="loanRate">Annual Interest Rate (%)</label>
+      <input type="number" id="loanRate" placeholder="Example: 4.00" min="0" step="any">
+
+      <label for="loanYears">Loan Tenure (Years)</label>
+      <input type="number" id="loanYears" placeholder="Example: 30" min="1" step="1">
+
+      <label for="loanMethod">Interest Method</label>
+      <select id="loanMethod">
+        <option value="reducing">Reducing Balance</option>
+        <option value="flat">Flat Rate</option>
+      </select>
+
+      <button id="loanCalculate" type="button">
+        Calculate Loan
+      </button>
+
+      <button id="loanClear" type="button" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="loanResult" aria-live="polite">
+        Your loan result will appear here.
+      </div>
+
+<button id="showAmortization" type="button">
+  Show Amortization Schedule
+</button>
+
+<div id="amortizationSection" style="display:none;">
+  <h4>Amortization Schedule</h4>
+  <div id="amortizationTable"></div>
+</div>
+
+<div class="early-settlement">
+  <h4>Early Settlement Calculator</h4>
+
+  <label for="settlementMonth">
+    Settlement After (Months)
+  </label>
+
+  <input
+    type="number"
+    id="settlementMonth"
+    placeholder="Example: 24"
+    min="1"
+    step="1"
+  >
+
+  <button id="calculateSettlement" type="button">
+    Calculate Settlement
+  </button>
+
+  <div id="settlementResult">
+    Your estimated outstanding balance will appear here.
+  </div>
+
+
+<div class="extra-payment-section">
+  <h4>Extra Payment Calculator</h4>
+
+  <label for="extraPayment">
+    Extra Monthly Payment
+  </label>
+
+  <input
+    type="number"
+    id="extraPayment"
+    placeholder="Example: 100"
+    min="0"
+    step="any"
+  >
+
+  <button id="calculateExtra" type="button">
+    Calculate Savings
+  </button>
+
+  <div id="extraResult">
+    Your estimated savings will appear here.
+  </div>
+</div>
+
+
+</div>
+
+    </div>
+  `;
+
+  const loanAmount = document.getElementById("loanAmount");
+  const loanRate = document.getElementById("loanRate");
+  const loanYears = document.getElementById("loanYears");
+  const loanMethod = document.getElementById("loanMethod");
+  const loanCalculate = document.getElementById("loanCalculate");
+  const loanClear = document.getElementById("loanClear");
+  const loanResult = document.getElementById("loanResult");
+
+  loanCalculate.addEventListener("click", function () {
+    const principal = Number(loanAmount.value);
+    const annualRate = Number(loanRate.value);
+    const years = Number(loanYears.value);
+
+    if (
+      loanAmount.value.trim() === "" ||
+      loanRate.value.trim() === "" ||
+      loanYears.value.trim() === "" ||
+      !Number.isFinite(principal) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(years) ||
+      principal <= 0 ||
+      annualRate < 0 ||
+      years <= 0 ||
+      !Number.isInteger(years)
+    ) {
+      loanResult.textContent = "Please enter valid loan details.";
+      return;
+    }
+
+    const months = years * 12;
+    const monthlyRate = annualRate / 100 / 12;
+
+    let monthlyPayment;
+    let totalRepayment;
+
+    if (loanMethod.value === "flat") {
+      const totalInterest = principal * (annualRate / 100) * years;
+      totalRepayment = principal + totalInterest;
+      monthlyPayment = totalRepayment / months;
+    } else {
+      if (monthlyRate === 0) {
+        monthlyPayment = principal / months;
+      } else {
+        monthlyPayment =
+          principal * monthlyRate /
+          (1 - Math.pow(1 + monthlyRate, -months));
+      }
+
+      totalRepayment = monthlyPayment * months;
+    }
+
+    const totalInterest = totalRepayment - principal;
+
+    loanResult.className = "loan-result";
+    loanResult.innerHTML = `
+      <strong>Monthly Instalment: ${monthlyPayment.toFixed(2)}</strong>
+      <br><br>
+      Total Interest: ${totalInterest.toFixed(2)}
+      <br>
+      Total Repayment: ${totalRepayment.toFixed(2)}
+      <br>
+      Loan Tenure: ${months} months
+    `;
+  });
+
+  
+loanClear.addEventListener("click", function () {
+  // Clear basic loan inputs
+  loanAmount.value = "";
+  loanRate.value = "";
+  loanYears.value = "";
+  loanMethod.value = "reducing";
+
+  // Clear basic loan result
+  loanResult.className = "";
+  loanResult.textContent = "Your loan result will appear here.";
+
+  // Clear early settlement
+  settlementMonth.value = "";
+  settlementResult.className = "";
+  settlementResult.textContent =
+    "Your estimated outstanding balance will appear here.";
+
+  // Clear extra payment
+  extraPayment.value = "";
+  extraResult.className = "";
+  extraResult.textContent =
+    "Your estimated savings will appear here.";
+
+  // Hide and clear amortization schedule
+  amortizationTable.innerHTML = "";
+  amortizationSection.style.display = "none";
+  showAmortization.textContent = "Show Amortization Schedule";
+});
+
+
+
+  const showAmortization = document.getElementById("showAmortization");
+  const amortizationSection = document.getElementById("amortizationSection");
+  const amortizationTable = document.getElementById("amortizationTable");
+
+  showAmortization.addEventListener("click", function () {
+if (amortizationSection.style.display === "block") {
+  amortizationSection.style.display = "none";
+  showAmortization.textContent = "Show Amortization Schedule";
+  return;
+}
+
+    const principal = Number(loanAmount.value);
+    const annualRate = Number(loanRate.value);
+    const years = Number(loanYears.value);
+
+    if (
+      !loanAmount.value.trim() ||
+      !loanRate.value.trim() ||
+      !loanYears.value.trim() ||
+      principal <= 0 ||
+      annualRate < 0 ||
+      years <= 0 ||
+      !Number.isInteger(years)
+    ) {
+      loanResult.textContent = "Please calculate a valid loan first.";
+      return;
+    }
+
+    const months = years * 12;
+    const monthlyRate = annualRate / 100 / 12;
+    const flat = loanMethod.value === "flat";
+
+    let payment;
+    if (flat) {
+      payment = (
+        principal + principal * (annualRate / 100) * years
+      ) / months;
+    } else if (monthlyRate === 0) {
+      payment = principal / months;
+    } else {
+      payment = principal * monthlyRate /
+        (1 - Math.pow(1 + monthlyRate, -months));
+    }
+
+    let balance = principal;
+    let rows = `
+      <div class="amortization-scroll">
+      <table class="amortization-table">
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Payment</th>
+            <th>Principal</th>
+            <th>Interest</th>
+            <th>Balance</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    for (let month = 1; month <= months; month++) {
+      let interest;
+      let principalPaid;
+
+      if (flat) {
+        interest = principal * (annualRate / 100) / 12;
+        principalPaid = principal / months;
+      } else {
+        interest = balance * monthlyRate;
+        principalPaid = payment - interest;
+      }
+
+      if (month === months || principalPaid > balance) {
+        principalPaid = balance;
+      }
+
+      balance = Math.max(0, balance - principalPaid);
+
+      const actualPayment = principalPaid + interest;
+
+      rows += `
+        <tr>
+          <td>${month}</td>
+          <td>${actualPayment.toFixed(2)}</td>
+          <td>${principalPaid.toFixed(2)}</td>
+          <td>${interest.toFixed(2)}</td>
+          <td>${balance.toFixed(2)}</td>
+        </tr>
+      `;
+    }
+
+    rows += `
+        </tbody>
+      </table>
+      </div>
+    `;
+
+    amortizationTable.innerHTML = rows;
+    amortizationSection.style.display = "block";
+    showAmortization.textContent = "Hide Amortization Schedule";
+  });
+
+  
+  const settlementMonth = document.getElementById("settlementMonth");
+  const calculateSettlement = document.getElementById("calculateSettlement");
+  const settlementResult = document.getElementById("settlementResult");
+
+  calculateSettlement.addEventListener("click", function () {
+    const principal = Number(loanAmount.value);
+    const annualRate = Number(loanRate.value);
+    const years = Number(loanYears.value);
+    const month = Number(settlementMonth.value);
+
+    if (
+      !loanAmount.value.trim() ||
+      !loanRate.value.trim() ||
+      !loanYears.value.trim() ||
+      !settlementMonth.value.trim() ||
+      !Number.isFinite(principal) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(years) ||
+      !Number.isInteger(month) ||
+      principal <= 0 ||
+      annualRate < 0 ||
+      years <= 0 ||
+      !Number.isInteger(years) ||
+      month < 1 ||
+      month > years * 12
+    ) {
+      settlementResult.textContent =
+        "Please enter valid loan details and settlement month.";
+      return;
+    }
+
+    const months = years * 12;
+    const monthlyRate = annualRate / 100 / 12;
+    const flat = loanMethod.value === "flat";
+
+    let balance = principal;
+
+    if (flat) {
+      balance = principal * (1 - month / months);
+    } else {
+      let payment;
+
+      if (monthlyRate === 0) {
+        payment = principal / months;
+      } else {
+        payment = principal * monthlyRate /
+          (1 - Math.pow(1 + monthlyRate, -months));
+      }
+
+      for (let i = 1; i <= month; i++) {
+        const interest = balance * monthlyRate;
+        const principalPaid = Math.min(balance, payment - interest);
+        balance = Math.max(0, balance - principalPaid);
+      }
+    }
+
+    balance = Math.max(0, balance);
+
+    settlementResult.className = "loan-result";
+    settlementResult.innerHTML = `
+      <strong>Estimated Outstanding Balance</strong>
+      <br>
+      ${balance.toFixed(2)}
+      <br><br>
+      Settlement After: ${month} months
+    `;
+  });
+
+
+  const extraPayment = document.getElementById("extraPayment");
+  const calculateExtra = document.getElementById("calculateExtra");
+  const extraResult = document.getElementById("extraResult");
+
+  calculateExtra.addEventListener("click", function () {
+    const principal = Number(loanAmount.value);
+    const annualRate = Number(loanRate.value);
+    const years = Number(loanYears.value);
+    const extra = Number(extraPayment.value);
+
+    if (
+      loanMethod.value !== "reducing"
+    ) {
+      extraResult.textContent =
+        "Extra Payment calculation currently supports Reducing Balance only.";
+      return;
+    }
+
+    if (
+      !loanAmount.value.trim() ||
+      !loanRate.value.trim() ||
+      !loanYears.value.trim() ||
+      !extraPayment.value.trim() ||
+      !Number.isFinite(principal) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(years) ||
+      !Number.isFinite(extra) ||
+      principal <= 0 ||
+      annualRate < 0 ||
+      years <= 0 ||
+      !Number.isInteger(years) ||
+      extra <= 0
+    ) {
+      extraResult.textContent =
+        "Please enter valid loan details and an extra payment above zero.";
+      return;
+    }
+
+    const months = years * 12;
+    const rate = annualRate / 100 / 12;
+
+    let regularPayment;
+
+    if (rate === 0) {
+      regularPayment = principal / months;
+    } else {
+      regularPayment = principal * rate /
+        (1 - Math.pow(1 + rate, -months));
+    }
+
+    // Original loan simulation
+    let originalBalance = principal;
+    let originalInterest = 0;
+    let originalMonths = 0;
+
+    while (originalBalance > 0.005 && originalMonths < 10000) {
+      const interest = originalBalance * rate;
+      originalInterest += interest;
+
+      const principalPaid = Math.min(
+        originalBalance,
+        regularPayment - interest
+      );
+
+      originalBalance = Math.max(
+        0,
+        originalBalance - principalPaid
+      );
+
+      originalMonths++;
+    }
+
+    // Extra payment simulation
+    let newBalance = principal;
+    let newInterest = 0;
+    let newMonths = 0;
+
+    while (newBalance > 0.005 && newMonths < 10000) {
+      const interest = newBalance * rate;
+      newInterest += interest;
+
+      const principalPaid = Math.min(
+        newBalance,
+        regularPayment + extra - interest
+      );
+
+      newBalance = Math.max(
+        0,
+        newBalance - principalPaid
+      );
+
+      newMonths++;
+    }
+
+    const interestSaved = originalInterest - newInterest;
+    const monthsSaved = originalMonths - newMonths;
+
+    extraResult.className = "loan-result";
+    extraResult.innerHTML = `
+      <strong>Extra Monthly Payment: ${extra.toFixed(2)}</strong>
+      <br><br>
+      Original Loan Period: ${originalMonths} months
+      <br>
+      New Loan Period: ${newMonths} months
+      <br>
+      Months Saved: ${monthsSaved}
+      <br><br>
+      <strong>Interest Saved: ${interestSaved.toFixed(2)}</strong>
+    `;
+  });
+
+
+}
+
+// Scientific Calculator
+const scientificCard = document.querySelector('[data-tool="scientific"]');
+
+if (scientificCard) {
+    scientificCard.innerHTML = `
+        <div class="tool-icon">🧮</div>
+        <h3>Scientific Calculator</h3>
+
+        <div class="scientific-calculator">
+
+            <input
+    type="text"
+    id="scientificDisplay"
+    placeholder="0"
+    readonly
+>
+
+<div class="angle-mode-label" id="angleModeLabel">
+    Angle Mode: DEG
+</div>
+
+            <div class="scientific-buttons">
+    <button data-value="DEG">DEG</button>
+    <button data-value="RAD">RAD</button>
+    <button data-value="AC">AC</button>
+    <button data-value="DEL">DEL</button>
+
+    <button data-value="sin(">sin</button>
+    <button data-value="cos(">cos</button>
+    <button data-value="tan(">tan</button>
+    <button data-value="sqrt(">√</button>
+
+    <button data-value="log(">log</button>
+    <button data-value="ln(">ln</button>
+    <button data-value="^2">x²</button>
+    <button data-value="^">xʸ</button>
+
+<button data-value="/">a/b</button>
+<button data-value="!">n!</button>
+<button data-value="nPr">nPr</button>
+<button data-value="nCr">nCr</button>
+
+    <button data-value="π">π</button>
+    <button data-value="e">e</button>
+    <button data-value="(">(</button>
+    <button data-value=")">)</button>
+
+    <button data-value="7">7</button>
+    <button data-value="8">8</button>
+    <button data-value="9">9</button>
+    <button data-value="/">÷</button>
+
+    <button data-value="4">4</button>
+    <button data-value="5">5</button>
+    <button data-value="6">6</button>
+    <button data-value="*">×</button>
+
+    <button data-value="1">1</button>
+    <button data-value="2">2</button>
+    <button data-value="3">3</button>
+    <button data-value="-">−</button>
+
+    <button data-value="0">0</button>
+    <button data-value=".">.</button>
+    <button data-value="=">=</button>
+    <button data-value="+">+</button>
+</div>
+        </div>
+    `;
+}
+
+
+const scientificDisplay = document.getElementById("scientificDisplay");
+const scientificButtons = document.querySelector(".scientific-buttons");
+
+let scientificMode = "DEG";
+
+const angleModeLabel = document.getElementById("angleModeLabel");
+
+const degreeButton = document.querySelector('[data-value="DEG"]');
+const radianButton = document.querySelector('[data-value="RAD"]');
+
+function updateAngleMode() {
+    angleModeLabel.textContent = `Angle Mode: ${scientificMode}`;
+
+    degreeButton.classList.toggle("active", scientificMode === "DEG");
+    radianButton.classList.toggle("active", scientificMode === "RAD");
+}
+
+updateAngleMode();
+
+if (scientificDisplay && scientificButtons) {
+
+    scientificButtons.addEventListener("click", function (event) {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        const value = button.dataset.value;
+
+        if (value === "DEG" || value === "RAD") {
+    scientificMode = value;
+    updateAngleMode();
+    return;
+}
+
+        if (value === "AC") {
+            scientificDisplay.value = "";
+            return;
+        }
+
+        if (value === "DEL") {
+            scientificDisplay.value =
+                scientificDisplay.value.slice(0, -1);
+            return;
+        }
+
+        if (value === "=") {
+            try {
+                const result = calculateScientific(
+                    scientificDisplay.value
+                );
+
+                const cleanResult = Math.abs(result) < 1e-10
+    ? 0
+    : result;
+
+scientificDisplay.value = Number(
+    cleanResult.toPrecision(12)
+).toString();
+
+            } catch (error) {
+                scientificDisplay.value = "Error";
+            }
+
+            return;
+        }
+
+        if (scientificDisplay.value === "Error") {
+            scientificDisplay.value = "";
+        }
+
+        if (value === "nPr") {
+    scientificDisplay.value += "P";
+} else if (value === "nCr") {
+    scientificDisplay.value += "C";
+} else {
+    const scientificFunctions = [
+    "sin(", "cos(", "tan(", "sqrt(", "log(", "ln("
+];
+
+if (scientificFunctions.includes(value)) {
+    scientificDisplay.value += value + ")";
+
+    const cursorPosition = scientificDisplay.value.length - 1;
+    scientificDisplay.focus();
+    scientificDisplay.setSelectionRange(cursorPosition, cursorPosition);
+
+} else {
+    const start = scientificDisplay.selectionStart;
+    const end = scientificDisplay.selectionEnd;
+
+    const currentValue = scientificDisplay.value;
+
+    scientificDisplay.value =
+        currentValue.slice(0, start) +
+        value +
+        currentValue.slice(end);
+
+    const newPosition = start + value.length;
+
+    scientificDisplay.focus();
+    scientificDisplay.setSelectionRange(
+        newPosition,
+        newPosition
+    );
+}
+}
+    });
+}
+
+function calculateScientific(expression) {
+
+    const tokens = expression.match(
+        /(?:\d+\.?\d*|\.\d+)|nPr|nCr|P|C|sin|cos|tan|sqrt|log|ln|[a-zA-Z]+|π|[+\-*/^!()]/g
+    );
+
+    if (!tokens || tokens.join("") !== expression.replace(/\s+/g, "")) {
+        throw new Error("Invalid expression");
+    }
+
+    let position = 0;
+
+    function current() {
+        return tokens[position];
+    }
+
+    function factorial(n) {
+        if (!Number.isInteger(n) || n < 0 || n > 170) {
+            throw new Error("Invalid factorial");
+        }
+
+        let result = 1;
+
+        for (let i = 2; i <= n; i++) {
+            result *= i;
+        }
+
+        return result;
+    }
+
+    function parseExpression() {
+        let result = parseTerm();
+
+        while (current() === "+" || current() === "-") {
+            const operator = tokens[position++];
+            const next = parseTerm();
+
+            result = operator === "+"
+                ? result + next
+                : result - next;
+        }
+
+        return result;
+    }
+
+    function parseTerm() {
+        let result = parseUnary();
+
+        while (
+    current() === "*" ||
+    current() === "/" ||
+    current() === "nPr" ||
+    current() === "nCr" ||
+    current() === "P" ||
+    current() === "C"
+) {
+            const operator = tokens[position++];
+            const next = parseUnary();
+
+            if (operator === "*") {
+                result *= next;
+            } else if (operator === "/") {
+                if (next === 0) throw new Error("Division by zero");
+                result /= next;
+            } else {
+                if (
+                    !Number.isInteger(result) ||
+                    !Number.isInteger(next) ||
+                    result < 0 ||
+                    next < 0 ||
+                    next > result
+                ) {
+                    throw new Error("Invalid nPr/nCr");
+                }
+
+                result = (operator === "nPr" || operator === "P")
+    ? factorial(result) / factorial(result - next)
+    : factorial(result) /
+      (factorial(next) * factorial(result - next));
+            }
+        }
+
+        return result;
+    }
+
+    function parseUnary() {
+        if (current() === "+") {
+            position++;
+            return parseUnary();
+        }
+
+        if (current() === "-") {
+            position++;
+            return -parseUnary();
+        }
+
+        return parsePower();
+    }
+
+    function parsePower() {
+        let result = parsePrimary();
+
+        while (current() === "!") {
+            position++;
+            result = factorial(result);
+        }
+
+        if (current() === "^") {
+            position++;
+            result = Math.pow(result, parseUnary());
+        }
+
+        return result;
+    }
+
+    function parsePrimary() {
+        const token = current();
+
+        if (token === "(") {
+            position++;
+            const result = parseExpression();
+
+            if (current() !== ")") {
+                throw new Error("Missing bracket");
+            }
+
+            position++;
+            return result;
+        }
+
+        if (token === "π") {
+            position++;
+            return Math.PI;
+        }
+
+        if (token === "e") {
+            position++;
+            return Math.E;
+        }
+
+        if (/^(?:\d+\.?\d*|\.\d+)$/.test(token || "")) {
+            position++;
+            return Number(token);
+        }
+
+        if (
+            ["sin", "cos", "tan", "sqrt", "log", "ln"].includes(token)
+        ) {
+            position++;
+
+            if (current() !== "(") {
+                throw new Error("Missing bracket");
+            }
+
+            position++;
+            const value = parseExpression();
+
+            if (current() !== ")") {
+                throw new Error("Missing bracket");
+            }
+
+            position++;
+
+            switch (token) {
+                case "sqrt":
+                    return Math.sqrt(value);
+                case "sin":
+                    return Math.sin(
+                        scientificMode === "DEG"
+                            ? value * Math.PI / 180 : value
+                    );
+                case "cos":
+                    return Math.cos(
+                        scientificMode === "DEG"
+                            ? value * Math.PI / 180 : value
+                    );
+                case "tan":
+                    return Math.tan(
+                        scientificMode === "DEG"
+                            ? value * Math.PI / 180 : value
+                    );
+                case "log":
+                    return Math.log10(value);
+                case "ln":
+                    return Math.log(value);
+            }
+        }
+
+        throw new Error("Invalid expression");
+    }
+
+    const result = parseExpression();
+
+    if (position !== tokens.length || !Number.isFinite(result)) {
+        throw new Error("Invalid calculation");
+    }
+
+    return result;
+}
