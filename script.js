@@ -1307,9 +1307,10 @@ const scientificCard = document.querySelector('[data-tool="scientific"]');
 if (scientificCard) {
     scientificCard.innerHTML = `
         <div class="tool-icon">🧮</div>
-        <h3>Scientific Calculator</h3>
+<h3>Scientific Calculator</h3>
+<p>Perform advanced mathematical calculations using trigonometry, logarithms, powers, factorials and more.</p>
 
-        <div class="scientific-calculator">
+<div class="scientific-calculator">
 
             <input
     type="text"
