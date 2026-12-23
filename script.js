@@ -33,8 +33,10 @@ if (percentageCard) {
       <div id="result" aria-live="polite">
         Your result will appear here.
       </div>
-    </div>
-  `;
+        </div>
+
+    
+`;
 
   const percentageInput = document.getElementById("percentage");
   const numberInput = document.getElementById("baseNumber");
