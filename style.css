@@ -934,3 +934,32 @@ nav a:hover {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+/* Back to Top Button */
+.back-to-top {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background: #2878f0;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    z-index: 999;
+    transition: background 0.3s ease;
+}
+
+.back-to-top:hover {
+    background: #1d5fc4;
+}
+
+.back-to-top.show {
+    display: flex;
+}
