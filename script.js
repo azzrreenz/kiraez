@@ -1445,11 +1445,19 @@ scientificDisplay.value = Number(
             scientificDisplay.value = "";
         }
 
-        if (value === "nPr") {
-    scientificDisplay.value += "P";
-} else if (value === "nCr") {
-    scientificDisplay.value += "C";
-} else {
+        
+if (value === "nPr" || value === "nCr") {
+    const symbol = value === "nPr" ? "P" : "C";
+
+    scientificDisplay.value += symbol;
+
+    const newPosition = scientificDisplay.value.length;
+    scientificDisplay.focus();
+    scientificDisplay.setSelectionRange(newPosition, newPosition);
+}
+
+
+else {
     const scientificFunctions = [
     "sin(", "cos(", "tan(", "sqrt(", "log(", "ln("
 ];
