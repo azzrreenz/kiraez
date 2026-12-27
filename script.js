@@ -431,7 +431,7 @@ const textCaseCard = document.querySelector(
 
 if (textCaseCard) {
   textCaseCard.innerHTML = `
-    <div class="tool-icon">Aa</div>
+    <div class="tool-icon">🔠</div>
     <h3>Text Case Converter</h3>
     <p>Convert text into different letter cases instantly.</p>
 
@@ -531,6 +531,100 @@ if (textCaseCard) {
     caseOutput.value = "";
     copyCase.textContent = "Copy Result";
     caseInput.focus();
+  });
+}
+
+
+// KIRAEZ - Text Cleaner
+
+const textCleanerCard = document.querySelector(
+  '[data-tool="text-cleaner"]'
+);
+
+if (textCleanerCard) {
+  textCleanerCard.innerHTML = `
+    <div class="tool-icon">🧹</div>
+    <h3>Text Cleaner</h3>
+    <p>Clean text by removing extra spaces and empty lines.</p>
+
+    <div class="calculator">
+      <label for="cleanerInput">Enter Your Text</label>
+      <textarea
+        id="cleanerInput"
+        rows="7"
+        placeholder="Type or paste your text here..."
+      ></textarea>
+
+      <div class="case-buttons">
+        <button type="button" id="removeSpaces">
+          Remove Extra Spaces
+        </button>
+        <button type="button" id="trimSpaces">
+          Trim Spaces
+        </button>
+        <button type="button" id="removeEmptyLines">
+          Remove Empty Lines
+        </button>
+      </div>
+
+      <label for="cleanerOutput">Cleaned Text</label>
+      <textarea
+        id="cleanerOutput"
+        rows="7"
+        placeholder="Your cleaned text will appear here..."
+        readonly
+      ></textarea>
+
+      <button id="copyCleanedText" type="button">Copy Result</button>
+      <button id="clearCleanedText" type="button">Clear</button>
+    </div>
+  `;
+
+  const cleanerInput = textCleanerCard.querySelector("#cleanerInput");
+  const cleanerOutput = textCleanerCard.querySelector("#cleanerOutput");
+
+  const removeSpaces = textCleanerCard.querySelector("#removeSpaces");
+  const trimSpaces = textCleanerCard.querySelector("#trimSpaces");
+  const removeEmptyLines = textCleanerCard.querySelector("#removeEmptyLines");
+  const copyCleanedText = textCleanerCard.querySelector("#copyCleanedText");
+  const clearCleanedText = textCleanerCard.querySelector("#clearCleanedText");
+
+  removeSpaces.addEventListener("click", function () {
+    cleanerOutput.value = cleanerInput.value.replace(/[ \t]+/g, " ").trim();
+  });
+
+  trimSpaces.addEventListener("click", function () {
+    cleanerOutput.value = cleanerInput.value
+      .split("\n")
+      .map(line => line.trim())
+      .join("\n");
+  });
+
+  removeEmptyLines.addEventListener("click", function () {
+    cleanerOutput.value = cleanerInput.value
+      .split("\n")
+      .filter(line => line.trim() !== "")
+      .join("\n");
+  });
+
+  copyCleanedText.addEventListener("click", async function () {
+    if (!cleanerOutput.value) return;
+
+    try {
+      await navigator.clipboard.writeText(cleanerOutput.value);
+      copyCleanedText.textContent = "Copied!";
+    } catch (error) {
+      cleanerOutput.select();
+      document.execCommand("copy");
+      copyCleanedText.textContent = "Copied!";
+    }
+  });
+
+  clearCleanedText.addEventListener("click", function () {
+    cleanerInput.value = "";
+    cleanerOutput.value = "";
+    copyCleanedText.textContent = "Copy Result";
+    cleanerInput.focus();
   });
 }
 

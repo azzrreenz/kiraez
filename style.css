@@ -1009,3 +1009,24 @@ nav a:hover {
 .calculator #clearCase:hover {
   background: #edf4ff;
 }
+/* KIRAEZ - Text Cleaner */
+
+.calculator #clearCleanedText {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearCleanedText:hover {
+    background: #edf4ff;
+}
+
+.calculator #copyCleanedText {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #copyCleanedText:hover {
+    background: #155dcc;
+}
