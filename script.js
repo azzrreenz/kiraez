@@ -422,6 +422,119 @@ if (wordCard) {
   updateWordCount();
 }
 
+
+// KIRAEZ - Text Case Converter
+
+const textCaseCard = document.querySelector(
+  '[data-tool="text-case-converter"]'
+);
+
+if (textCaseCard) {
+  textCaseCard.innerHTML = `
+    <div class="tool-icon">Aa</div>
+    <h3>Text Case Converter</h3>
+    <p>Convert text into different letter cases instantly.</p>
+
+    <div class="calculator">
+      <label for="caseInput">Enter Your Text</label>
+
+      <textarea
+        id="caseInput"
+        rows="7"
+        placeholder="Type or paste your text here..."
+      ></textarea>
+
+      <div class="case-buttons">
+        <button type="button" data-case="upper">UPPERCASE</button>
+        <button type="button" data-case="lower">lowercase</button>
+        <button type="button" data-case="title">Title Case</button>
+        <button type="button" data-case="sentence">Sentence case</button>
+      </div>
+
+      <label for="caseOutput">Converted Text</label>
+
+      <textarea
+        id="caseOutput"
+        rows="7"
+        placeholder="Your converted text will appear here..."
+        readonly
+      ></textarea>
+
+      <button id="copyCase" type="button">Copy Result</button>
+      <button id="clearCase" type="button">Clear</button>
+    </div>
+  `;
+
+  const caseInput = textCaseCard.querySelector("#caseInput");
+  const caseOutput = textCaseCard.querySelector("#caseOutput");
+  const caseButtons = textCaseCard.querySelectorAll("[data-case]");
+  const copyCase = textCaseCard.querySelector("#copyCase");
+  const clearCase = textCaseCard.querySelector("#clearCase");
+
+  caseButtons.forEach(button => {
+    button.addEventListener("click", function () {
+      const text = caseInput.value;
+      const mode = button.dataset.case;
+
+      if (!text.trim()) {
+        caseOutput.value = "";
+        caseInput.focus();
+        return;
+      }
+
+      let converted = text;
+
+      if (mode === "upper") {
+        converted = text.toUpperCase();
+      }
+
+      if (mode === "lower") {
+        converted = text.toLowerCase();
+      }
+
+      if (mode === "title") {
+        converted = text.toLowerCase().replace(
+          /\b\p{L}/gu,
+          letter => letter.toUpperCase()
+        );
+      }
+
+      if (mode === "sentence") {
+        converted = text.toLowerCase().replace(
+          /(^\s*\p{L}|[.!?]\s+\p{L})/gu,
+          match => match.toUpperCase()
+        );
+      }
+
+      caseOutput.value = converted;
+    });
+  });
+
+  copyCase.addEventListener("click", async function () {
+    if (!caseOutput.value) {
+      caseOutput.focus();
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(caseOutput.value);
+      copyCase.textContent = "Copied!";
+    } catch (error) {
+      caseOutput.select();
+      document.execCommand("copy");
+      copyCase.textContent = "Copied!";
+    }
+  });
+
+  clearCase.addEventListener("click", function () {
+    caseInput.value = "";
+    caseOutput.value = "";
+    copyCase.textContent = "Copy Result";
+    caseInput.focus();
+  });
+}
+
+
 // KIRAEZ - Clear Buttons for All Calculators
 
 function addClearButton(buttonId, inputs, resultId, defaultMessage) {

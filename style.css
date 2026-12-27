@@ -963,3 +963,49 @@ nav a:hover {
 .back-to-top.show {
     display: flex;
 }
+/* KIRAEZ - Text Case Converter */
+
+.case-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.case-buttons button {
+  width: 100%;
+  padding: 12px 8px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #f1f5fb;
+  color: #17243b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.case-buttons button:hover {
+  background: #dceaff;
+  border-color: #2878f0;
+}
+
+.calculator #copyCase {
+  background: #2878f0;
+  color: #ffffff;
+  border: none;
+}
+
+.calculator #copyCase:hover {
+  background: #155dcc;
+}
+
+.calculator #clearCase {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.calculator #clearCase:hover {
+  background: #edf4ff;
+}
