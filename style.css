@@ -1242,3 +1242,83 @@ nav a:hover {
     padding-right: 12px;
     box-sizing: border-box;
 }
+
+/* Word Frequency Counter */
+
+.calculator #clearFrequency {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearFrequency:hover {
+    background: #edf4ff;
+}
+
+.calculator #analyzeFrequency,
+.calculator #copyFrequency {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #analyzeFrequency:hover,
+.calculator #copyFrequency:hover {
+    background: #155dcc;
+}
+
+/* Frequency Summary */
+
+.calculator .frequency-summary {
+    margin: 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #17243b;
+}
+
+/* Frequency Results */
+
+
+.calculator .frequency-result {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 100px;
+    margin-top: 8px;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17243b;
+    font-size: 13px;
+    text-align: left;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+
+.calculator .frequency-header,
+.calculator .frequency-row {
+    display: grid;
+    grid-template-columns: 1fr 60px 90px;
+    gap: 8px;
+    padding: 9px 0;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+}
+
+.calculator .frequency-header {
+    font-weight: 700;
+    color: #17243b;
+}
+
+.calculator .frequency-row:last-child {
+    border-bottom: none;
+}
+
+.calculator .frequency-row span:nth-child(2),
+.calculator .frequency-row span:nth-child(3),
+.calculator .frequency-header span:nth-child(2),
+.calculator .frequency-header span:nth-child(3) {
+    text-align: right;
+}

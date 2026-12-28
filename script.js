@@ -1219,6 +1219,144 @@ if (textDiffCard) {
   });
 }
 
+// KIRAEZ - Word Frequency Counter
+
+const wordFrequencyCard = document.querySelector(
+  '[data-tool="word-frequency"]'
+);
+
+if (wordFrequencyCard) {
+  wordFrequencyCard.innerHTML = `
+    <div class="tool-icon">📊</div>
+    <h3>Word Frequency Counter</h3>
+    <p>Count how often each word appears in your text.</p>
+
+    <div class="calculator">
+      <label for="frequencyInput">Enter Your Text</label>
+      <textarea
+        id="frequencyInput"
+        rows="6"
+        placeholder="Type or paste your text here..."
+      ></textarea>
+
+      <button type="button" id="analyzeFrequency">
+        Analyze Text
+      </button>
+
+      <div id="frequencySummary" class="frequency-summary"></div>
+
+      <label>Word Frequency Results</label>
+      <div id="frequencyResult" class="frequency-result">
+        Your word frequency results will appear here...
+      </div>
+
+      <button type="button" id="copyFrequency">Copy Result</button>
+      <button type="button" id="clearFrequency">Clear</button>
+    </div>
+  `;
+
+  const frequencyInput = wordFrequencyCard.querySelector("#frequencyInput");
+  const analyzeFrequency = wordFrequencyCard.querySelector("#analyzeFrequency");
+  const frequencySummary = wordFrequencyCard.querySelector("#frequencySummary");
+  const frequencyResult = wordFrequencyCard.querySelector("#frequencyResult");
+  const copyFrequency = wordFrequencyCard.querySelector("#copyFrequency");
+  const clearFrequency = wordFrequencyCard.querySelector("#clearFrequency");
+
+  let currentFrequencyText = "";
+
+  analyzeFrequency.addEventListener("click", function () {
+    const text = frequencyInput.value.trim();
+
+    if (!text) {
+      frequencySummary.textContent = "Please enter some text first.";
+      frequencyResult.textContent = "";
+      currentFrequencyText = "";
+      return;
+    }
+
+    const words = text.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || [];
+
+    const frequency = new Map();
+
+    words.forEach(word => {
+      const key = word.toLowerCase();
+      frequency.set(key, (frequency.get(key) || 0) + 1);
+    });
+
+    const sortedWords = Array.from(frequency.entries())
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    const totalWords = words.length;
+    const uniqueWords = sortedWords.length;
+
+    frequencySummary.textContent =
+      `Total Words: ${totalWords} | Unique Words: ${uniqueWords}`;
+
+    frequencyResult.innerHTML = `
+      <div class="frequency-header">
+        <span>Word</span>
+        <span>Count</span>
+        <span>Percentage</span>
+      </div>
+      ${sortedWords.map(([word, count]) => {
+        const percentage = (count / totalWords * 100).toFixed(2);
+
+        return `
+          <div class="frequency-row">
+            <span>${word.replace(/[&<>"']/g, char => ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;"
+            })[char])}</span>
+            <span>${count}</span>
+            <span>${percentage}%</span>
+          </div>
+        `;
+      }).join("")}
+    `;
+
+    currentFrequencyText = [
+      `Total Words: ${totalWords}`,
+      `Unique Words: ${uniqueWords}`,
+      "",
+      "Word | Count | Percentage",
+      ...sortedWords.map(([word, count]) => {
+        const percentage = (count / totalWords * 100).toFixed(2);
+        return `${word} | ${count} | ${percentage}%`;
+      })
+    ].join("\n");
+  });
+
+  copyFrequency.addEventListener("click", async function () {
+    if (!currentFrequencyText) return;
+
+    try {
+      await navigator.clipboard.writeText(currentFrequencyText);
+      copyFrequency.textContent = "Copied!";
+    } catch (error) {
+      const temp = document.createElement("textarea");
+      temp.value = currentFrequencyText;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      copyFrequency.textContent = "Copied!";
+    }
+  });
+
+  clearFrequency.addEventListener("click", function () {
+    frequencyInput.value = "";
+    frequencySummary.textContent = "";
+    frequencyResult.textContent =
+      "Your word frequency results will appear here...";
+    currentFrequencyText = "";
+    copyFrequency.textContent = "Copy Result";
+    frequencyInput.focus();
+  });
+}
+
 
 
 // KIRAEZ - Clear Buttons for All Calculators
