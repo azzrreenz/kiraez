@@ -1098,3 +1098,31 @@ nav a:hover {
 .calculator #swapSlug:hover {
     background: #155dcc;
 }
+
+/* Base64 Encoder & Decoder */
+
+.calculator #clearBase64 {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearBase64:hover {
+    background: #edf4ff;
+}
+
+.calculator #encodeBase64,
+.calculator #decodeBase64,
+.calculator #swapBase64,
+.calculator #copyBase64 {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #encodeBase64:hover,
+.calculator #decodeBase64:hover,
+.calculator #swapBase64:hover,
+.calculator #copyBase64:hover {
+    background: #155dcc;
+}

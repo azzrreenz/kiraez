@@ -806,6 +806,139 @@ if (textSlugCard) {
 }
 
 
+// KIRAEZ - Base64 Encoder & Decoder
+
+const base64Card = document.querySelector(
+  '[data-tool="base64-converter"]'
+);
+
+if (base64Card) {
+  base64Card.innerHTML = `
+    <div class="tool-icon">🔐</div>
+    <h3>Base64 Encoder & Decoder</h3>
+    <p>Encode and decode text using Base64 format.</p>
+
+    <div class="calculator">
+      <label for="base64Input">Enter Your Text</label>
+      <textarea
+        id="base64Input"
+        rows="5"
+        placeholder="Enter text or Base64 here..."
+      ></textarea>
+
+      <button type="button" id="encodeBase64">
+        Encode
+      </button>
+
+      <button type="button" id="decodeBase64">
+        Decode
+      </button>
+
+      <label for="base64Output">Result</label>
+      <textarea
+        id="base64Output"
+        rows="3"
+        placeholder="Your result will appear here..."
+      ></textarea>
+
+      <button type="button" id="swapBase64">⇅ Swap</button>
+      <button type="button" id="copyBase64">Copy Result</button>
+      <button type="button" id="clearBase64">Clear</button>
+
+      <p id="base64Message" role="status"></p>
+    </div>
+  `;
+
+  const base64Input = base64Card.querySelector("#base64Input");
+  const base64Output = base64Card.querySelector("#base64Output");
+  const encodeBase64 = base64Card.querySelector("#encodeBase64");
+  const decodeBase64 = base64Card.querySelector("#decodeBase64");
+  const swapBase64 = base64Card.querySelector("#swapBase64");
+  const copyBase64 = base64Card.querySelector("#copyBase64");
+  const clearBase64 = base64Card.querySelector("#clearBase64");
+  const base64Message = base64Card.querySelector("#base64Message");
+
+  // Encode text to Base64 (supports Unicode)
+  encodeBase64.addEventListener("click", function () {
+    const text = base64Input.value;
+
+    if (!text.trim()) {
+      base64Message.textContent = "Please enter some text first.";
+      base64Output.value = "";
+      return;
+    }
+
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+
+    bytes.forEach(byte => {
+      binary += String.fromCharCode(byte);
+    });
+
+    base64Output.value = btoa(binary);
+    base64Message.textContent = "";
+  });
+
+  // Decode Base64 to text (supports Unicode)
+  decodeBase64.addEventListener("click", function () {
+    const text = base64Input.value.trim();
+
+    if (!text) {
+      base64Message.textContent = "Please enter Base64 text first.";
+      base64Output.value = "";
+      return;
+    }
+
+    try {
+      const binary = atob(text);
+      const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+      const decoded = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+
+      base64Output.value = decoded;
+      base64Message.textContent = "";
+    } catch (error) {
+      base64Output.value = "";
+      base64Message.textContent = "Invalid Base64 input. Please check your text.";
+    }
+  });
+
+  // Swap input and output
+  swapBase64.addEventListener("click", function () {
+    const temp = base64Input.value;
+    base64Input.value = base64Output.value;
+    base64Output.value = temp;
+    base64Message.textContent = "";
+  });
+
+  // Copy result
+  copyBase64.addEventListener("click", async function () {
+    if (!base64Output.value) {
+      base64Message.textContent = "No result to copy.";
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(base64Output.value);
+      copyBase64.textContent = "Copied!";
+    } catch (error) {
+      base64Output.select();
+      document.execCommand("copy");
+      copyBase64.textContent = "Copied!";
+    }
+  });
+
+  // Clear all
+  clearBase64.addEventListener("click", function () {
+    base64Input.value = "";
+    base64Output.value = "";
+    base64Message.textContent = "";
+    copyBase64.textContent = "Copy Result";
+    base64Input.focus();
+  });
+}
+
+
+
 // KIRAEZ - Clear Buttons for All Calculators
 
 function addClearButton(buttonId, inputs, resultId, defaultMessage) {
