@@ -1126,3 +1126,29 @@ nav a:hover {
 .calculator #copyBase64:hover {
     background: #155dcc;
 }
+
+/* NATO Phonetic Alphabet Converter */
+
+.calculator #clearNato {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearNato:hover {
+    background: #edf4ff;
+}
+
+.calculator #convertNato,
+.calculator #swapNato,
+.calculator #copyNato {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #convertNato:hover,
+.calculator #swapNato:hover,
+.calculator #copyNato:hover {
+    background: #155dcc;
+}

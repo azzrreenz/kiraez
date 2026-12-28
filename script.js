@@ -937,6 +937,107 @@ if (base64Card) {
   });
 }
 
+// KIRAEZ - NATO Phonetic Alphabet Converter
+
+const natoCard = document.querySelector(
+  '[data-tool="nato-converter"]'
+);
+
+if (natoCard) {
+  natoCard.innerHTML = `
+    <div class="tool-icon">📡</div>
+    <h3>NATO Phonetic Alphabet Converter</h3>
+    <p>Convert letters into NATO phonetic alphabet words.</p>
+
+    <div class="calculator">
+      <label for="natoInput">Enter Your Text</label>
+      <textarea
+        id="natoInput"
+        rows="5"
+        placeholder="Enter letters, numbers or words..."
+      ></textarea>
+
+      <button type="button" id="convertNato">
+        Convert to NATO
+      </button>
+
+      <label for="natoOutput">NATO Phonetic Result</label>
+      <textarea
+        id="natoOutput"
+        rows="5"
+        placeholder="Your result will appear here..."
+      ></textarea>
+
+      <button type="button" id="swapNato">⇅ Swap</button>
+      <button type="button" id="copyNato">Copy Result</button>
+      <button type="button" id="clearNato">Clear</button>
+    </div>
+  `;
+
+  const natoInput = natoCard.querySelector("#natoInput");
+  const natoOutput = natoCard.querySelector("#natoOutput");
+  const convertNato = natoCard.querySelector("#convertNato");
+  const swapNato = natoCard.querySelector("#swapNato");
+  const copyNato = natoCard.querySelector("#copyNato");
+  const clearNato = natoCard.querySelector("#clearNato");
+
+  const natoAlphabet = {
+    A: "Alfa", B: "Bravo", C: "Charlie", D: "Delta",
+    E: "Echo", F: "Foxtrot", G: "Golf", H: "Hotel",
+    I: "India", J: "Juliett", K: "Kilo", L: "Lima",
+    M: "Mike", N: "November", O: "Oscar", P: "Papa",
+    Q: "Quebec", R: "Romeo", S: "Sierra", T: "Tango",
+    U: "Uniform", V: "Victor", W: "Whiskey",
+    X: "X-ray", Y: "Yankee", Z: "Zulu",
+    0: "Zero", 1: "One", 2: "Two", 3: "Three",
+    4: "Four", 5: "Five", 6: "Six", 7: "Seven",
+    8: "Eight", 9: "Nine"
+  };
+
+  convertNato.addEventListener("click", function () {
+    const text = natoInput.value.toUpperCase();
+
+    if (!text.trim()) {
+      natoOutput.value = "";
+      return;
+    }
+
+    natoOutput.value = Array.from(text)
+      .map(char => {
+        if (natoAlphabet[char]) return natoAlphabet[char];
+        if (char === " ") return "/";
+        return char;
+      })
+      .join(" ");
+  });
+
+  swapNato.addEventListener("click", function () {
+    const temp = natoInput.value;
+    natoInput.value = natoOutput.value;
+    natoOutput.value = temp;
+  });
+
+  copyNato.addEventListener("click", async function () {
+    if (!natoOutput.value) return;
+
+    try {
+      await navigator.clipboard.writeText(natoOutput.value);
+      copyNato.textContent = "Copied!";
+    } catch (error) {
+      natoOutput.select();
+      document.execCommand("copy");
+      copyNato.textContent = "Copied!";
+    }
+  });
+
+  clearNato.addEventListener("click", function () {
+    natoInput.value = "";
+    natoOutput.value = "";
+    copyNato.textContent = "Copy Result";
+    natoInput.focus();
+  });
+}
+
 
 
 // KIRAEZ - Clear Buttons for All Calculators
