@@ -1030,3 +1030,46 @@ nav a:hover {
 .calculator #copyCleanedText:hover {
     background: #155dcc;
 }
+/* KIRAEZ - Remove Duplicate Lines */
+
+.calculator #clearDuplicates {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearDuplicates:hover {
+    background: #edf4ff;
+}
+
+.calculator #copyDuplicates {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #copyDuplicates:hover {
+    background: #155dcc;
+}
+/* KIRAEZ - Case Sensitive Checkbox */
+
+.calculator .case-sensitive-option {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 14px 0;
+    cursor: pointer;
+}
+
+.calculator .case-sensitive-option input {
+    width: auto;
+    margin: 0;
+    accent-color: #2878f0;
+}
+
+.calculator .case-sensitive-option span {
+    font-size: 13px;
+    font-weight: 600;
+    color: #17243b;
+}

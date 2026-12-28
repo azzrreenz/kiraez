@@ -629,6 +629,97 @@ if (textCleanerCard) {
 }
 
 
+// KIRAEZ - Remove Duplicate Lines
+
+const duplicateLinesCard = document.querySelector(
+  '[data-tool="duplicate-lines"]'
+);
+
+if (duplicateLinesCard) {
+  duplicateLinesCard.innerHTML = `
+    <div class="tool-icon">≡</div>
+    <h3>Remove Duplicate Lines</h3>
+    <p>Remove repeated lines from your text quickly and easily.</p>
+
+    <div class="calculator">
+      <label for="duplicateInput">Enter Your Text</label>
+      <textarea
+        id="duplicateInput"
+        rows="7"
+        placeholder="Paste your text here..."
+      ></textarea>
+
+      <label class="case-sensitive-option">
+    <input type="checkbox" id="caseSensitive">
+    <span>Case Sensitive</span>
+</label>
+
+      <button type="button" id="removeDuplicates">
+        Remove Duplicate Lines
+      </button>
+
+      <label for="duplicateOutput">Cleaned Text</label>
+      <textarea
+        id="duplicateOutput"
+        rows="7"
+        placeholder="Your result will appear here..."
+        readonly
+      ></textarea>
+
+      <button id="copyDuplicates" type="button">Copy Result</button>
+      <button id="clearDuplicates" type="button">Clear</button>
+    </div>
+  `;
+
+  const duplicateInput = duplicateLinesCard.querySelector("#duplicateInput");
+  const duplicateOutput = duplicateLinesCard.querySelector("#duplicateOutput");
+  const caseSensitive = duplicateLinesCard.querySelector("#caseSensitive");
+  const removeDuplicates = duplicateLinesCard.querySelector("#removeDuplicates");
+  const copyDuplicates = duplicateLinesCard.querySelector("#copyDuplicates");
+  const clearDuplicates = duplicateLinesCard.querySelector("#clearDuplicates");
+
+  removeDuplicates.addEventListener("click", function () {
+    const lines = duplicateInput.value.split(/\r?\n/);
+    const seen = new Set();
+    const result = [];
+
+    lines.forEach(line => {
+      const key = caseSensitive.checked
+        ? line
+        : line.toLowerCase();
+
+      if (!seen.has(key)) {
+        seen.add(key);
+        result.push(line);
+      }
+    });
+
+    duplicateOutput.value = result.join("\n");
+  });
+
+  copyDuplicates.addEventListener("click", async function () {
+    if (!duplicateOutput.value) return;
+
+    try {
+      await navigator.clipboard.writeText(duplicateOutput.value);
+      copyDuplicates.textContent = "Copied!";
+    } catch (error) {
+      duplicateOutput.select();
+      document.execCommand("copy");
+      copyDuplicates.textContent = "Copied!";
+    }
+  });
+
+  clearDuplicates.addEventListener("click", function () {
+    duplicateInput.value = "";
+    duplicateOutput.value = "";
+    caseSensitive.checked = false;
+    copyDuplicates.textContent = "Copy Result";
+    duplicateInput.focus();
+  });
+}
+
+
 // KIRAEZ - Clear Buttons for All Calculators
 
 function addClearButton(buttonId, inputs, resultId, defaultMessage) {
