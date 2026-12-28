@@ -339,7 +339,7 @@ if (wordCard) {
       <textarea
         id="wordText"
         rows="7"
-        placeholder="Start typing or paste your text here..."
+        placeholder="Type or paste your text here..."
       ></textarea>
 
       <div class="word-stats">
@@ -1035,6 +1035,187 @@ if (natoCard) {
     natoOutput.value = "";
     copyNato.textContent = "Copy Result";
     natoInput.focus();
+  });
+}
+
+
+// KIRAEZ - Text Diff Checker
+
+const textDiffCard = document.querySelector(
+  '[data-tool="text-diff-checker"]'
+);
+
+if (textDiffCard) {
+  textDiffCard.innerHTML = `
+    <div class="tool-icon">🔍</div>
+    <h3>Text Diff Checker</h3>
+    <p>Compare two texts and highlight the differences.</p>
+
+    <div class="calculator">
+      <label for="diffOriginal">Original Text</label>
+      <textarea
+        id="diffOriginal"
+        rows="6"
+        placeholder="Paste original text here..."
+      ></textarea>
+
+      <label for="diffNew">New Text</label>
+      <textarea
+        id="diffNew"
+        rows="6"
+        placeholder="Paste new text here..."
+      ></textarea>
+
+      <button type="button" id="compareDiff">
+        Compare Text
+      </button>
+
+      
+<label for="diffResult">Comparison Result</label>
+<div
+  id="diffResult"
+  class="diff-result"
+  style="text-align: left !important; display: block !important; width: 100%; box-sizing: border-box; padding: 12px;"
+>
+  Your comparison result will appear here...
+</div>
+
+
+      <div id="diffSummary" class="diff-summary"></div>
+
+      <button type="button" id="copyDiff">Copy Result</button>
+      <button type="button" id="clearDiff">Clear</button>
+    </div>
+  `;
+
+  const diffOriginal = textDiffCard.querySelector("#diffOriginal");
+  const diffNew = textDiffCard.querySelector("#diffNew");
+  const compareDiff = textDiffCard.querySelector("#compareDiff");
+  const diffResult = textDiffCard.querySelector("#diffResult");
+  const diffSummary = textDiffCard.querySelector("#diffSummary");
+  const copyDiff = textDiffCard.querySelector("#copyDiff");
+  const clearDiff = textDiffCard.querySelector("#clearDiff");
+
+  let currentDiffText = "";
+
+  compareDiff.addEventListener("click", function () {
+    const original = diffOriginal.value;
+    const updated = diffNew.value;
+
+    if (!original.trim() && !updated.trim()) {
+      diffResult.textContent = "Please enter both texts to compare.";
+      diffSummary.textContent = "";
+      currentDiffText = "";
+      return;
+    }
+
+    const oldWords = original.match(/\S+/g) || [];
+    const newWords = updated.match(/\S+/g) || [];
+
+    const rows = oldWords.length + 1;
+    const cols = newWords.length + 1;
+
+    const dp = Array.from({ length: rows }, () =>
+      new Array(cols).fill(0)
+    );
+
+    for (let i = oldWords.length - 1; i >= 0; i--) {
+      for (let j = newWords.length - 1; j >= 0; j--) {
+        dp[i][j] = oldWords[i] === newWords[j]
+          ? dp[i + 1][j + 1] + 1
+          : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+
+    const operations = [];
+    let i = 0;
+    let j = 0;
+
+    while (i < oldWords.length || j < newWords.length) {
+      if (
+        i < oldWords.length &&
+        j < newWords.length &&
+        oldWords[i] === newWords[j]
+      ) {
+        operations.push({ type: "same", word: oldWords[i] });
+        i++;
+        j++;
+      } else if (
+        i < oldWords.length &&
+        (j >= newWords.length || dp[i + 1][j] >= dp[i][j + 1])
+      ) {
+        operations.push({ type: "removed", word: oldWords[i] });
+        i++;
+      } else {
+        operations.push({ type: "added", word: newWords[j] });
+        j++;
+      }
+    }
+
+    const escapeHTML = function (value) {
+      return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]);
+    };
+
+    diffResult.innerHTML = operations.map(item => {
+      const word = escapeHTML(item.word);
+
+      if (item.type === "added") {
+        return `<span class="diff-added">${word}</span>`;
+      }
+
+      if (item.type === "removed") {
+        return `<span class="diff-removed">${word}</span>`;
+      }
+
+      return `<span class="diff-same">${word}</span>`;
+    }).join(" ");
+
+    const added = operations.filter(item => item.type === "added").length;
+    const removed = operations.filter(item => item.type === "removed").length;
+    const unchanged = operations.filter(item => item.type === "same").length;
+
+    diffSummary.textContent =
+      `Added: ${added} | Removed: ${removed} | Unchanged: ${unchanged}`;
+
+    currentDiffText = operations.map(item => {
+      const prefix = item.type === "added" ? "[ADDED] "
+        : item.type === "removed" ? "[REMOVED] " : "";
+
+      return prefix + item.word;
+    }).join(" ");
+  });
+
+  copyDiff.addEventListener("click", async function () {
+    if (!currentDiffText) return;
+
+    try {
+      await navigator.clipboard.writeText(currentDiffText);
+      copyDiff.textContent = "Copied!";
+    } catch (error) {
+      const temp = document.createElement("textarea");
+      temp.value = currentDiffText;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      copyDiff.textContent = "Copied!";
+    }
+  });
+
+  clearDiff.addEventListener("click", function () {
+    diffOriginal.value = "";
+    diffNew.value = "";
+    diffResult.textContent = "Your comparison result will appear here...";
+    diffSummary.textContent = "";
+    currentDiffText = "";
+    copyDiff.textContent = "Copy Result";
+    diffOriginal.focus();
   });
 }
 

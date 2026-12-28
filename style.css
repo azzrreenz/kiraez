@@ -1152,3 +1152,93 @@ nav a:hover {
 .calculator #copyNato:hover {
     background: #155dcc;
 }
+
+/* Text Diff Checker */
+
+.calculator #clearDiff {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearDiff:hover {
+    background: #edf4ff;
+}
+
+.calculator #compareDiff,
+.calculator #copyDiff {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #compareDiff:hover,
+.calculator #copyDiff:hover {
+    background: #155dcc;
+}
+
+/* Comparison Result */
+
+
+.calculator .diff-result {
+    min-height: 100px;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17243b;
+    font-size: 14px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    text-align: left;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* Unchanged words */
+
+.calculator .diff-same {
+    color: #17243b;
+}
+
+/* Added words */
+
+.calculator .diff-added {
+    background: #dcfce7;
+    color: #166534;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Removed words */
+
+.calculator .diff-removed {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 2px 4px;
+    border-radius: 4px;
+    text-decoration: line-through;
+}
+
+/* Summary */
+
+.calculator .diff-summary {
+    margin: 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #17243b;
+}
+
+/* Force Text Diff Result alignment to the left */
+
+.calculator #diffResult {
+    text-align: left !important;
+    display: block !important;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+}
