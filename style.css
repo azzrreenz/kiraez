@@ -1073,3 +1073,28 @@ nav a:hover {
     font-weight: 600;
     color: #17243b;
 }
+/* KIRAEZ - Text to Slug Generator */
+
+.calculator #clearSlug {
+    background: #ffffff;
+    color: #2878f0;
+    border: 1px solid #dce3ed;
+}
+
+.calculator #clearSlug:hover {
+    background: #edf4ff;
+}
+
+.calculator #copySlug,
+.calculator #generateSlug,
+.calculator #swapSlug {
+    background: #2878f0;
+    color: #ffffff;
+    border: none;
+}
+
+.calculator #copySlug:hover,
+.calculator #generateSlug:hover,
+.calculator #swapSlug:hover {
+    background: #155dcc;
+}

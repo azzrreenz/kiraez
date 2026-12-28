@@ -720,6 +720,92 @@ if (duplicateLinesCard) {
 }
 
 
+// KIRAEZ - Text to Slug Generator
+
+const textSlugCard = document.querySelector(
+  '[data-tool="text-slug-generator"]'
+);
+
+if (textSlugCard) {
+  textSlugCard.innerHTML = `
+    <div class="tool-icon">🔗</div>
+    <h3>Text to Slug Generator</h3>
+    <p>Convert text into clean, SEO-friendly URL slugs.</p>
+
+    <div class="calculator">
+      <label for="slugInput">Enter Your Text</label>
+      <textarea
+        id="slugInput"
+        rows="5"
+        placeholder="Enter your title or text here..."
+      ></textarea>
+
+      <button type="button" id="generateSlug">
+        Generate Slug
+      </button>
+
+      <label for="slugOutput">Generated Slug</label>
+      <textarea
+        id="slugOutput"
+        rows="3"
+        placeholder="Your slug will appear here..."
+      ></textarea>
+
+      <button type="button" id="swapSlug">⇅ Swap</button>
+      <button type="button" id="copySlug">Copy Result</button>
+      <button type="button" id="clearSlug">Clear</button>
+    </div>
+  `;
+
+  const slugInput = textSlugCard.querySelector("#slugInput");
+  const slugOutput = textSlugCard.querySelector("#slugOutput");
+  const generateSlug = textSlugCard.querySelector("#generateSlug");
+  const swapSlug = textSlugCard.querySelector("#swapSlug");
+  const copySlug = textSlugCard.querySelector("#copySlug");
+  const clearSlug = textSlugCard.querySelector("#clearSlug");
+
+  generateSlug.addEventListener("click", function () {
+    const text = slugInput.value.trim();
+
+    const slug = text
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/&/g, " and ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+
+    slugOutput.value = slug;
+  });
+
+  swapSlug.addEventListener("click", function () {
+    const temp = slugInput.value;
+    slugInput.value = slugOutput.value;
+    slugOutput.value = temp;
+  });
+
+  copySlug.addEventListener("click", async function () {
+    if (!slugOutput.value) return;
+
+    try {
+      await navigator.clipboard.writeText(slugOutput.value);
+      copySlug.textContent = "Copied!";
+    } catch (error) {
+      slugOutput.select();
+      document.execCommand("copy");
+      copySlug.textContent = "Copied!";
+    }
+  });
+
+  clearSlug.addEventListener("click", function () {
+    slugInput.value = "";
+    slugOutput.value = "";
+    copySlug.textContent = "Copy Result";
+    slugInput.focus();
+  });
+}
+
+
 // KIRAEZ - Clear Buttons for All Calculators
 
 function addClearButton(buttonId, inputs, resultId, defaultMessage) {
