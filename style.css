@@ -1322,3 +1322,64 @@ nav a:hover {
 .calculator .frequency-header span:nth-child(3) {
     text-align: right;
 }
+
+/* Date Calculator UI */
+
+
+.tool-card[data-tool="date-calculator"] .calculator select {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #ffffff;
+  color: #17243b;
+  box-sizing: border-box;
+  min-height: 46px;
+}
+
+.tool-card[data-tool="date-calculator"] .calculator select:focus {
+  border-color: #2878f0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+
+#dateCalculatorResult {
+  margin-top: 15px;
+  padding: 15px;
+  min-height: 53px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2878f0;
+  font-size: 13px;
+  line-height: 1.6;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+#dateCalculatorResult .date-total {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #17243b;
+  margin-bottom: 4px;
+}
+
+#dateCalculatorResult {
+  font-weight: 700;
+}
+#clearDateCalculatorBtn {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+#clearDateCalculatorBtn:hover {
+  background: #f5f8ff;
+}#dateCalculatorResult .date-placeholder {
+  color: #2878f0;
+  font-size: 13px;
+  font-weight: 700;
+}

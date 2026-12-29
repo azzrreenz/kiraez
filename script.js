@@ -323,6 +323,172 @@ if (dateCard) {
   });
 }
 
+
+
+ // KIRAEZ - Date Calculator
+
+const dateCalculatorCard = document.querySelector(
+  '[data-tool="date-calculator"]'
+);
+
+if (dateCalculatorCard) {
+  dateCalculatorCard.innerHTML = `
+    <div class="tool-icon">📅</div>
+    <h3>Date Calculator</h3>
+    <p>Add or subtract days, weeks, months and years from a date.</p>
+
+    <div class="calculator">
+      <label for="calcStartDate">Start Date</label>
+      <input type="date" id="calcStartDate">
+
+      <label for="dateOperation">Operation</label>
+      <select id="dateOperation">
+        <option value="add">Add (+)</option>
+        <option value="subtract">Subtract (-)</option>
+      </select>
+
+      <label for="dateAmount">Amount</label>
+      <input type="number" id="dateAmount" min="0" step="1"
+        placeholder="Enter amount">
+
+      <label for="dateUnit">Unit</label>
+      <select id="dateUnit">
+        <option value="days">Days</option>
+        <option value="weeks">Weeks</option>
+        <option value="months">Months</option>
+        <option value="years">Years</option>
+      </select>
+
+      <button id="calculateDateBtn" type="button">
+        Calculate Date
+      </button>
+
+      <button id="clearDateCalculatorBtn" type="button">
+        Clear
+      </button>
+
+      <div id="dateCalculatorResult" aria-live="polite">
+  <strong class="date-placeholder">
+    Your result will appear here.
+  </strong>
+</div>
+    </div>
+  `;
+
+  const calcStartDate = document.getElementById("calcStartDate");
+  const dateOperation = document.getElementById("dateOperation");
+  const dateAmount = document.getElementById("dateAmount");
+  const dateUnit = document.getElementById("dateUnit");
+  const calculateDateBtn = document.getElementById("calculateDateBtn");
+  const clearDateCalculatorBtn = document.getElementById(
+    "clearDateCalculatorBtn"
+  );
+  const dateCalculatorResult = document.getElementById(
+    "dateCalculatorResult"
+  );
+
+  function parseCalculatorDate(value) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(Date.UTC(year, month - 1, day));
+  }
+
+  function formatCalculatorDate(date) {
+    return date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC"
+    });
+  }
+
+  function changeCalculatorMonths(date, amount) {
+    const result = new Date(date);
+    const originalDay = result.getUTCDate();
+
+    result.setUTCDate(1);
+    result.setUTCMonth(result.getUTCMonth() + amount);
+
+    const lastDay = new Date(Date.UTC(
+      result.getUTCFullYear(),
+      result.getUTCMonth() + 1,
+      0
+    )).getUTCDate();
+
+    result.setUTCDate(Math.min(originalDay, lastDay));
+    return result;
+  }
+
+  calculateDateBtn.addEventListener("click", function () {
+    if (!calcStartDate.value) {
+      dateCalculatorResult.textContent = "Please select a start date.";
+      return;
+    }
+
+    if (
+      dateAmount.value.trim() === "" ||
+      !Number.isSafeInteger(Number(dateAmount.value)) ||
+      Number(dateAmount.value) < 0
+    ) {
+      dateCalculatorResult.textContent =
+        "Please enter a valid non-negative whole number.";
+      return;
+    }
+
+    const amount = Number(dateAmount.value);
+    const direction = dateOperation.value === "add" ? 1 : -1;
+    const unit = dateUnit.value;
+
+    let resultDate = parseCalculatorDate(calcStartDate.value);
+
+    if (unit === "days") {
+      resultDate.setUTCDate(
+        resultDate.getUTCDate() + amount * direction
+      );
+    } else if (unit === "weeks") {
+      resultDate.setUTCDate(
+        resultDate.getUTCDate() + amount * 7 * direction
+      );
+    } else if (unit === "months") {
+      resultDate = changeCalculatorMonths(
+        resultDate,
+        amount * direction
+      );
+    } else if (unit === "years") {
+      resultDate = changeCalculatorMonths(
+        resultDate,
+        amount * 12 * direction
+      );
+    }
+
+    dateCalculatorResult.innerHTML = `
+      <strong class="date-total">
+        ${formatCalculatorDate(resultDate)}
+      </strong>
+      <div>
+        ${formatCalculatorDate(parseCalculatorDate(calcStartDate.value))}
+        ${direction > 0 ? "+" : "-"}
+        ${amount} ${unit}
+      </div>
+    `;
+  });
+
+  // Clear Button
+  clearDateCalculatorBtn.addEventListener("click", function () {
+    calcStartDate.value = "";
+    dateOperation.value = "add";
+    dateAmount.value = "";
+    dateUnit.value = "days";
+
+    dateCalculatorResult.innerHTML = `
+  <strong class="date-placeholder">
+    Your result will appear here.
+  </strong>
+`;
+  });
+}
+
+
+
 // KIRAEZ - Word Counter
 
 const wordCard = document.querySelector('[data-tool="word-counter"]');
