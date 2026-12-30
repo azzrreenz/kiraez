@@ -990,6 +990,267 @@ if (countdownCard) {
 }
 
 
+// KIRAEZ - Working Days Calculator
+
+const workingDaysCard = document.querySelector(
+  '[data-tool="working-days"]'
+);
+
+if (workingDaysCard) {
+  workingDaysCard.innerHTML = `
+    <div class="tool-icon">📆</div>
+    <h3>Working Days Calculator</h3>
+    <p>Calculate working days between two dates, excluding selected weekends and custom holidays.</p>
+
+    <div class="calculator">
+
+      <label for="workingStartDate">Start Date</label>
+      <input type="date" id="workingStartDate">
+
+      <label for="workingEndDate">End Date</label>
+      <input type="date" id="workingEndDate">
+
+      <label for="weekendPreset">Weekend Preset</label>
+      <select id="weekendPreset">
+        <option value="sat-sun">Saturday – Sunday</option>
+        <option value="fri-sat">Friday – Saturday</option>
+        <option value="sun-mon">Sunday – Monday</option>
+        <option value="custom">Custom Selection</option>
+      </select>
+
+      <label>Select Non-Working Days</label>
+      <div class="working-weekdays">
+        <label><input type="checkbox" value="0"> Monday</label>
+        <label><input type="checkbox" value="1"> Tuesday</label>
+        <label><input type="checkbox" value="2"> Wednesday</label>
+        <label><input type="checkbox" value="3"> Thursday</label>
+        <label><input type="checkbox" value="4"> Friday</label>
+        <label><input type="checkbox" value="5" checked> Saturday</label>
+        <label><input type="checkbox" value="6" checked> Sunday</label>
+      </div>
+
+      <label for="workingHolidayDate">Add Public Holiday</label>
+      <div class="working-holiday-input">
+        <input type="date" id="workingHolidayDate">
+        <button type="button" id="addWorkingHolidayBtn">Add</button>
+      </div>
+
+      <div id="workingHolidayList"></div>
+
+      <button type="button" id="calculateWorkingDaysBtn">
+        Calculate Working Days
+      </button>
+
+      <button type="button" id="clearWorkingDaysBtn">
+        Clear
+      </button>
+
+      <div id="workingDaysResult" aria-live="polite">
+        <strong>Your result will appear here.</strong>
+      </div>
+
+    </div>
+  `;
+
+  const startDateInput = document.getElementById("workingStartDate");
+  const endDateInput = document.getElementById("workingEndDate");
+  const weekendPreset = document.getElementById("weekendPreset");
+  const weekdayCheckboxes = workingDaysCard.querySelectorAll(
+    '.working-weekdays input[type="checkbox"]'
+  );
+
+  const holidayDateInput = document.getElementById("workingHolidayDate");
+  const addHolidayBtn = document.getElementById("addWorkingHolidayBtn");
+  const holidayList = document.getElementById("workingHolidayList");
+
+  const calculateBtn = document.getElementById("calculateWorkingDaysBtn");
+  const clearBtn = document.getElementById("clearWorkingDaysBtn");
+  const result = document.getElementById("workingDaysResult");
+
+  let publicHolidays = [];
+
+  function getSelectedWeekdays() {
+    return Array.from(weekdayCheckboxes)
+      .filter(checkbox => checkbox.checked)
+      .map(checkbox => Number(checkbox.value));
+  }
+
+  function applyWeekendPreset(preset) {
+    let selectedDays = [];
+
+    if (preset === "sat-sun") {
+      selectedDays = [5, 6];
+    } else if (preset === "fri-sat") {
+      selectedDays = [4, 5];
+    } else if (preset === "sun-mon") {
+      selectedDays = [0, 6];
+    }
+
+    if (preset !== "custom") {
+      weekdayCheckboxes.forEach(checkbox => {
+        checkbox.checked = selectedDays.includes(Number(checkbox.value));
+      });
+    }
+  }
+
+  weekendPreset.addEventListener("change", function () {
+    applyWeekendPreset(this.value);
+  });
+
+  weekdayCheckboxes.forEach(checkbox => {
+    checkbox.addEventListener("change", function () {
+      weekendPreset.value = "custom";
+    });
+  });
+
+  function renderHolidayList() {
+    holidayList.innerHTML = "";
+
+    if (publicHolidays.length === 0) {
+      holidayList.textContent = "No holidays added.";
+      return;
+    }
+
+    publicHolidays.forEach(date => {
+      const item = document.createElement("div");
+      item.className = "working-holiday-item";
+
+      const dateText = document.createElement("span");
+      dateText.textContent = date;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.textContent = "Remove";
+
+      removeBtn.addEventListener("click", function () {
+        publicHolidays = publicHolidays.filter(
+          holiday => holiday !== date
+        );
+        renderHolidayList();
+      });
+
+      item.appendChild(dateText);
+      item.appendChild(removeBtn);
+      holidayList.appendChild(item);
+    });
+  }
+
+  addHolidayBtn.addEventListener("click", function () {
+    const holiday = holidayDateInput.value;
+
+    if (!holiday) {
+      result.textContent = "Please select a holiday date.";
+      return;
+    }
+
+    if (publicHolidays.includes(holiday)) {
+      result.textContent = "This holiday date has already been added.";
+      return;
+    }
+
+    publicHolidays.push(holiday);
+    publicHolidays.sort();
+
+    holidayDateInput.value = "";
+    renderHolidayList();
+    result.innerHTML = "<strong>Holiday added successfully.</strong>";
+  });
+
+  calculateBtn.addEventListener("click", function () {
+    const startValue = startDateInput.value;
+    const endValue = endDateInput.value;
+
+    if (!startValue || !endValue) {
+      result.textContent = "Please select both start and end dates.";
+      return;
+    }
+
+    const startDate = new Date(startValue + "T00:00:00Z");
+    const endDate = new Date(endValue + "T00:00:00Z");
+
+    if (endDate < startDate) {
+      result.textContent = "End Date must be on or after Start Date.";
+      return;
+    }
+
+    const selectedWeekdays = getSelectedWeekdays();
+
+    if (selectedWeekdays.length === 7) {
+      result.textContent = "Please select at least one working day.";
+      return;
+    }
+
+    const holidaySet = new Set(publicHolidays);
+
+    let calendarDays = 0;
+    let weekendDays = 0;
+    let holidayCount = 0;
+    let workingDays = 0;
+
+    const oneDay = 24 * 60 * 60 * 1000;
+
+    for (
+      let current = startDate.getTime();
+      current <= endDate.getTime();
+      current += oneDay
+    ) {
+      calendarDays++;
+
+      const date = new Date(current);
+      const day = (date.getUTCDay() + 6) % 7;
+
+      const dateString = date.toISOString().slice(0, 10);
+
+      if (selectedWeekdays.includes(day)) {
+        weekendDays++;
+      } else if (holidaySet.has(dateString)) {
+        holidayCount++;
+      } else {
+        workingDays++;
+      }
+    }
+
+    result.innerHTML = `
+      <div class="working-days-summary">
+        <div>
+          <span>Calendar Days</span>
+          <strong>${calendarDays}</strong>
+        </div>
+        <div>
+          <span>Weekend Days</span>
+          <strong>${weekendDays}</strong>
+        </div>
+        <div>
+          <span>Public Holidays</span>
+          <strong>${holidayCount}</strong>
+        </div>
+        <div>
+          <span>Working Days</span>
+          <strong>${workingDays}</strong>
+        </div>
+      </div>
+      <small>Both start and end dates are included.</small>
+    `;
+  });
+
+  clearBtn.addEventListener("click", function () {
+    startDateInput.value = "";
+    endDateInput.value = "";
+    holidayDateInput.value = "";
+
+    weekendPreset.value = "sat-sun";
+    applyWeekendPreset("sat-sun");
+
+    publicHolidays = [];
+    renderHolidayList();
+
+    result.innerHTML =
+      "<strong>Your result will appear here.</strong>";
+  });
+
+  renderHolidayList();
+}
+
 
 // KIRAEZ - Word Counter
 
