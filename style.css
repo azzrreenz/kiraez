@@ -1383,3 +1383,172 @@ nav a:hover {
   font-size: 13px;
   font-weight: 700;
 }
+/* World Clock Converter */
+
+.tool-card[data-tool="world-clock"] .calculator select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 15px;
+  color: #17243b;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.tool-card[data-tool="world-clock"] .calculator select:focus {
+  border-color: #2878f0;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.world-clock-result {
+  margin-top: 10px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2878f0;
+  font-size: 13px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.world-clock-time {
+  font-size: 20px;
+  font-weight: 700;
+  color: #17243b;
+  margin-bottom: 4px;
+}
+
+.world-clock-result small {
+  color: #2878f0;
+  font-size: 13px;
+}
+.world-clock-result small {
+  color: #2878f0;
+  font-size: 13px;
+}
+
+.world-clock-difference {
+  font-size: 20px;
+  font-weight: 700;
+  color: #17243b;
+  margin: 5px 0;
+}
+/* World Clock Global Search */
+
+.tool-card[data-tool="world-clock"] .world-search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.tool-card[data-tool="world-clock"] .world-search-wrapper input {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #ffffff;
+  color: #17243b;
+  box-sizing: border-box;
+}
+
+.tool-card[data-tool="world-clock"] .world-search-wrapper input:focus {
+  border-color: #2878f0;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.world-suggestions {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.1);
+  z-index: 20;
+}
+
+.world-city-option {
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-bottom: 1px solid #edf0f5;
+  background: #ffffff;
+  color: #17243b;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.world-city-option:hover {
+  background: #edf4ff;
+  color: #2878f0;
+}
+
+.world-no-results {
+  padding: 12px 14px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+#swapWorldCities {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #2878f0;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#swapWorldCities:hover {
+  background: #1765d1;
+}
+
+.world-clock-result {
+  margin-top: 10px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2878f0;
+  font-size: 13px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.world-clock-time {
+  font-size: 20px;
+  font-weight: 700;
+  color: #17243b;
+  margin-bottom: 4px;
+}
+
+.world-clock-result small {
+  color: #2878f0;
+  font-size: 13px;
+}
+
+.world-clock-difference {
+  font-size: 20px;
+  font-weight: 700;
+  color: #17243b;
+  margin: 5px 0;
+}

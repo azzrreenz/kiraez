@@ -489,6 +489,396 @@ if (dateCalculatorCard) {
 
 
 
+// KIRAEZ - World Clock Converter Global Search
+
+const worldClockCard = document.querySelector(
+  '[data-tool="world-clock"]'
+);
+
+if (worldClockCard) {
+  const cities = [
+    ["Kuala Lumpur", "Asia/Kuala_Lumpur"],
+    ["Singapore", "Asia/Singapore"],
+    ["Bangkok", "Asia/Bangkok"],
+    ["Jakarta", "Asia/Jakarta"],
+    ["Bali", "Asia/Makassar"],
+    ["Manila", "Asia/Manila"],
+    ["Hong Kong", "Asia/Hong_Kong"],
+    ["Taipei", "Asia/Taipei"],
+    ["Tokyo", "Asia/Tokyo"],
+    ["Osaka", "Asia/Tokyo"],
+    ["Seoul", "Asia/Seoul"],
+    ["Beijing", "Asia/Shanghai"],
+    ["Shanghai", "Asia/Shanghai"],
+    ["Shenzhen", "Asia/Shanghai"],
+    ["Chengdu", "Asia/Shanghai"],
+    ["Ulaanbaatar", "Asia/Ulaanbaatar"],
+    ["Hanoi", "Asia/Ho_Chi_Minh"],
+    ["Ho Chi Minh City", "Asia/Ho_Chi_Minh"],
+    ["Phnom Penh", "Asia/Phnom_Penh"],
+    ["Vientiane", "Asia/Vientiane"],
+    ["Yangon", "Asia/Yangon"],
+    ["Dhaka", "Asia/Dhaka"],
+    ["New Delhi", "Asia/Kolkata"],
+    ["Mumbai", "Asia/Kolkata"],
+    ["Bengaluru", "Asia/Kolkata"],
+    ["Colombo", "Asia/Colombo"],
+    ["Kathmandu", "Asia/Kathmandu"],
+    ["Karachi", "Asia/Karachi"],
+    ["Islamabad", "Asia/Karachi"],
+    ["Tashkent", "Asia/Tashkent"],
+    ["Almaty", "Asia/Almaty"],
+    ["Dubai", "Asia/Dubai"],
+    ["Abu Dhabi", "Asia/Dubai"],
+    ["Riyadh", "Asia/Riyadh"],
+    ["Doha", "Asia/Qatar"],
+    ["Kuwait City", "Asia/Kuwait"],
+    ["Muscat", "Asia/Muscat"],
+    ["Tehran", "Asia/Tehran"],
+    ["Baghdad", "Asia/Baghdad"],
+    ["Jerusalem", "Asia/Jerusalem"],
+    ["Istanbul", "Europe/Istanbul"],
+    ["Moscow", "Europe/Moscow"],
+    ["Cairo", "Africa/Cairo"],
+    ["Johannesburg", "Africa/Johannesburg"],
+    ["Nairobi", "Africa/Nairobi"],
+    ["Lagos", "Africa/Lagos"],
+    ["Casablanca", "Africa/Casablanca"],
+    ["Accra", "Africa/Accra"],
+    ["London", "Europe/London"],
+    ["Dublin", "Europe/Dublin"],
+    ["Paris", "Europe/Paris"],
+    ["Berlin", "Europe/Berlin"],
+    ["Amsterdam", "Europe/Amsterdam"],
+    ["Brussels", "Europe/Brussels"],
+    ["Madrid", "Europe/Madrid"],
+    ["Barcelona", "Europe/Madrid"],
+    ["Rome", "Europe/Rome"],
+    ["Milan", "Europe/Rome"],
+    ["Zurich", "Europe/Zurich"],
+    ["Geneva", "Europe/Zurich"],
+    ["Vienna", "Europe/Vienna"],
+    ["Prague", "Europe/Prague"],
+    ["Warsaw", "Europe/Warsaw"],
+    ["Athens", "Europe/Athens"],
+    ["Helsinki", "Europe/Helsinki"],
+    ["Stockholm", "Europe/Stockholm"],
+    ["Oslo", "Europe/Oslo"],
+    ["Copenhagen", "Europe/Copenhagen"],
+    ["Lisbon", "Europe/Lisbon"],
+    ["Reykjavik", "Atlantic/Reykjavik"],
+    ["Kyiv", "Europe/Kyiv"],
+    ["New York", "America/New_York"],
+    ["Washington DC", "America/New_York"],
+    ["Boston", "America/New_York"],
+    ["Miami", "America/New_York"],
+    ["Atlanta", "America/New_York"],
+    ["Toronto", "America/Toronto"],
+    ["Montreal", "America/Toronto"],
+    ["Chicago", "America/Chicago"],
+    ["Dallas", "America/Chicago"],
+    ["Houston", "America/Chicago"],
+    ["Denver", "America/Denver"],
+    ["Phoenix", "America/Phoenix"],
+    ["Los Angeles", "America/Los_Angeles"],
+    ["San Francisco", "America/Los_Angeles"],
+    ["Seattle", "America/Los_Angeles"],
+    ["Vancouver", "America/Vancouver"],
+    ["Calgary", "America/Edmonton"],
+    ["Mexico City", "America/Mexico_City"],
+    ["Havana", "America/Havana"],
+    ["Panama City", "America/Panama"],
+    ["Bogota", "America/Bogota"],
+    ["Lima", "America/Lima"],
+    ["Santiago", "America/Santiago"],
+    ["Buenos Aires", "America/Argentina/Buenos_Aires"],
+    ["Sao Paulo", "America/Sao_Paulo"],
+    ["Rio de Janeiro", "America/Sao_Paulo"],
+    ["Caracas", "America/Caracas"],
+    ["Honolulu", "Pacific/Honolulu"],
+    ["Auckland", "Pacific/Auckland"],
+    ["Wellington", "Pacific/Auckland"],
+    ["Sydney", "Australia/Sydney"],
+    ["Melbourne", "Australia/Melbourne"],
+    ["Brisbane", "Australia/Brisbane"],
+    ["Perth", "Australia/Perth"],
+    ["Adelaide", "Australia/Adelaide"],
+    ["Darwin", "Australia/Darwin"],
+    ["Fiji", "Pacific/Fiji"]
+  ].map(([name, timezone]) => ({ name, timezone }));
+
+  let selectedCity1 = cities.find(
+    city => city.timezone === "Asia/Kuala_Lumpur"
+  );
+
+  let selectedCity2 = cities.find(
+    city => city.timezone === "Europe/London"
+  );
+
+  worldClockCard.innerHTML = `
+    <div class="tool-icon">🌍</div>
+    <h3>World Clock Converter</h3>
+    <p>Compare current local times between cities around the world.</p>
+
+    <div class="calculator">
+
+      <label for="worldSearch1">First City</label>
+      <div class="world-search-wrapper">
+        <input
+          type="search"
+          id="worldSearch1"
+          placeholder="Search city..."
+          autocomplete="off"
+        >
+        <div id="worldSuggestions1" class="world-suggestions"></div>
+      </div>
+
+      <div id="worldTime1" class="world-clock-result"></div>
+
+      <button id="swapWorldCities" type="button">
+        ⇅ Swap Cities
+      </button>
+
+      <label for="worldSearch2">Second City</label>
+      <div class="world-search-wrapper">
+        <input
+          type="search"
+          id="worldSearch2"
+          placeholder="Search city..."
+          autocomplete="off"
+        >
+        <div id="worldSuggestions2" class="world-suggestions"></div>
+      </div>
+
+      <div id="worldTime2" class="world-clock-result"></div>
+
+      <div id="worldDifference" class="world-clock-result"></div>
+
+    </div>
+  `;
+
+  const search1 = document.getElementById("worldSearch1");
+  const search2 = document.getElementById("worldSearch2");
+  const suggestions1 = document.getElementById("worldSuggestions1");
+  const suggestions2 = document.getElementById("worldSuggestions2");
+  const worldTime1 = document.getElementById("worldTime1");
+  const worldTime2 = document.getElementById("worldTime2");
+  const worldDifference = document.getElementById("worldDifference");
+  const swapButton = document.getElementById("swapWorldCities");
+
+  search1.value = selectedCity1.name;
+  search2.value = selectedCity2.name;
+
+  function escapeWorldText(value) {
+    return value.replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[character]);
+  }
+
+  function showCitySuggestions(input, container, cityNumber) {
+    const query = input.value.trim().toLowerCase();
+
+    if (!query) {
+      container.innerHTML = "";
+      container.style.display = "none";
+      return;
+    }
+
+    const matches = cities
+      .filter(city => city.name.toLowerCase().includes(query))
+      .slice(0, 10);
+
+    if (!matches.length) {
+      container.innerHTML = `
+        <div class="world-no-results">No cities found.</div>
+      `;
+      container.style.display = "block";
+      return;
+    }
+
+    container.innerHTML = matches.map((city, index) => `
+      <button
+        type="button"
+        class="world-city-option"
+        data-city-index="${cities.indexOf(city)}"
+        data-city-number="${cityNumber}"
+      >
+        ${escapeWorldText(city.name)}
+      </button>
+    `).join("");
+
+    container.style.display = "block";
+  }
+
+  function getCityOffset(timezone, date) {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(date);
+
+    const values = {};
+
+    parts.forEach(part => {
+      if (part.type !== "literal") {
+        values[part.type] = Number(part.value);
+      }
+    });
+
+    const localAsUTC = Date.UTC(
+      values.year,
+      values.month - 1,
+      values.day,
+      values.hour,
+      values.minute,
+      values.second
+    );
+
+    const currentSecond = Math.floor(date.getTime() / 1000) * 1000;
+
+    return Math.round((localAsUTC - currentSecond) / 60000);
+  }
+
+  function formatCityTime(timezone, date) {
+    const time = new Intl.DateTimeFormat("en-GB", {
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+      timeZone: timezone
+    }).format(date);
+
+    const localDate = new Intl.DateTimeFormat("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      timeZone: timezone
+    }).format(date);
+
+    return { time, date: localDate };
+  }
+
+  function updateWorldClock() {
+    const now = new Date();
+
+    const time1 = formatCityTime(selectedCity1.timezone, now);
+    const time2 = formatCityTime(selectedCity2.timezone, now);
+
+    worldTime1.innerHTML = `
+      <div class="world-clock-time">${time1.time}</div>
+      <small>${time1.date}</small>
+    `;
+
+    worldTime2.innerHTML = `
+      <div class="world-clock-time">${time2.time}</div>
+      <small>${time2.date}</small>
+    `;
+
+    const difference =
+      getCityOffset(selectedCity2.timezone, now) -
+      getCityOffset(selectedCity1.timezone, now);
+
+    const hours = Math.floor(Math.abs(difference) / 60);
+    const minutes = Math.abs(difference) % 60;
+
+    let differenceText;
+
+    if (difference === 0) {
+      differenceText = "Both cities have the same time.";
+    } else {
+      differenceText =
+        `${selectedCity2.name} is ` +
+        `${difference > 0 ? "ahead of" : "behind"} ` +
+        `${selectedCity1.name}.`;
+    }
+
+    const differenceValue = difference === 0
+      ? "Same Time"
+      : `${hours > 0 ? hours + " Hours" : ""}` +
+        `${hours > 0 && minutes > 0 ? " " : ""}` +
+        `${minutes > 0 ? minutes + " Minutes" : ""}`;
+
+    worldDifference.innerHTML = `
+      <small>TIME DIFFERENCE</small>
+      <div class="world-clock-difference">${differenceValue}</div>
+      <div>${differenceText}</div>
+    `;
+  }
+
+  function selectCity(city, cityNumber) {
+    if (cityNumber === 1) {
+      selectedCity1 = city;
+      search1.value = city.name;
+      suggestions1.style.display = "none";
+    } else {
+      selectedCity2 = city;
+      search2.value = city.name;
+      suggestions2.style.display = "none";
+    }
+
+    updateWorldClock();
+  }
+
+  search1.addEventListener("input", () => {
+    showCitySuggestions(search1, suggestions1, 1);
+  });
+
+  search2.addEventListener("input", () => {
+    showCitySuggestions(search2, suggestions2, 2);
+  });
+
+  function handleCitySelection(event) {
+    const option = event.target.closest(".world-city-option");
+
+    if (!option) return;
+
+    const city = cities[Number(option.dataset.cityIndex)];
+    const cityNumber = Number(option.dataset.cityNumber);
+
+    selectCity(city, cityNumber);
+  }
+
+  suggestions1.addEventListener("click", handleCitySelection);
+  suggestions2.addEventListener("click", handleCitySelection);
+
+  swapButton.addEventListener("click", function () {
+    const temp = selectedCity1;
+    selectedCity1 = selectedCity2;
+    selectedCity2 = temp;
+
+    search1.value = selectedCity1.name;
+    search2.value = selectedCity2.name;
+
+    suggestions1.style.display = "none";
+    suggestions2.style.display = "none";
+
+    updateWorldClock();
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".world-search-wrapper")) {
+      suggestions1.style.display = "none";
+      suggestions2.style.display = "none";
+    }
+  });
+
+  updateWorldClock();
+
+  const worldClockInterval = setInterval(updateWorldClock, 1000);
+}
+
+
+
+
 // KIRAEZ - Word Counter
 
 const wordCard = document.querySelector('[data-tool="word-counter"]');
