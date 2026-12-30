@@ -1552,3 +1552,55 @@ nav a:hover {
   color: #17243b;
   margin: 5px 0;
 }
+
+/* Countdown Calculator */
+
+.tool-card[data-tool="countdown-calculator"] #clearCountdownBtn {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.tool-card[data-tool="countdown-calculator"] #clearCountdownBtn:hover {
+  background: #f5f8ff;
+}
+
+.tool-card[data-tool="countdown-calculator"] #countdownResult {
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2878f0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  box-sizing: border-box;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.countdown-grid div {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+
+.countdown-grid strong {
+  display: block;
+  font-size: 24px;
+  color: #2878f0;
+}
+
+.countdown-grid small {
+  display: block;
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}

@@ -877,6 +877,118 @@ if (worldClockCard) {
 }
 
 
+// KIRAEZ - Countdown Calculator
+
+const countdownCard = document.querySelector(
+  '[data-tool="countdown-calculator"]'
+);
+
+if (countdownCard) {
+  countdownCard.innerHTML = `
+    <div class="tool-icon">⏳</div>
+    <h3>Countdown Calculator</h3>
+    <p>Count down the time remaining until a specific date and time.</p>
+
+    <div class="calculator">
+      <label for="countdownDate">Target Date</label>
+      <input type="date" id="countdownDate">
+
+      <label for="countdownTime">Target Time</label>
+      <input type="time" id="countdownTime" value="00:00">
+
+      <button id="startCountdownBtn" type="button">
+        Start Countdown
+      </button>
+
+      <button id="clearCountdownBtn" type="button">
+        Clear
+      </button>
+
+      <div id="countdownResult" aria-live="polite">
+        <strong>Your countdown will appear here.</strong>
+      </div>
+    </div>
+  `;
+
+  const countdownDate = document.getElementById("countdownDate");
+  const countdownTime = document.getElementById("countdownTime");
+  const startCountdownBtn = document.getElementById("startCountdownBtn");
+  const clearCountdownBtn = document.getElementById("clearCountdownBtn");
+  const countdownResult = document.getElementById("countdownResult");
+
+  let countdownInterval = null;
+  let targetTimestamp = null;
+
+  function updateCountdown() {
+    const remaining = targetTimestamp - Date.now();
+
+    if (remaining <= 0) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+
+      countdownResult.innerHTML = `
+        <strong class="date-total">Countdown Complete!</strong>
+        <div>Your target date and time has arrived.</div>
+      `;
+      return;
+    }
+
+    const totalSeconds = Math.floor(remaining / 1000);
+
+    const days = Math.floor(totalSeconds / 86400);
+    const hours = Math.floor((totalSeconds % 86400) / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+
+    countdownResult.innerHTML = `
+      <div class="countdown-grid">
+        <div><strong>${days}</strong><small>Days</small></div>
+        <div><strong>${hours}</strong><small>Hours</small></div>
+        <div><strong>${minutes}</strong><small>Minutes</small></div>
+        <div><strong>${seconds}</strong><small>Seconds</small></div>
+      </div>
+    `;
+  }
+
+  startCountdownBtn.addEventListener("click", function () {
+    if (!countdownDate.value || !countdownTime.value) {
+      countdownResult.textContent =
+        "Please select both target date and time.";
+      return;
+    }
+
+    const target = new Date(
+      `${countdownDate.value}T${countdownTime.value}:00`
+    );
+
+    targetTimestamp = target.getTime();
+
+    if (!Number.isFinite(targetTimestamp) ||
+        targetTimestamp <= Date.now()) {
+      countdownResult.textContent =
+        "Please select a future date and time.";
+      return;
+    }
+
+    clearInterval(countdownInterval);
+
+    updateCountdown();
+    countdownInterval = setInterval(updateCountdown, 1000);
+  });
+
+  clearCountdownBtn.addEventListener("click", function () {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+    targetTimestamp = null;
+
+    countdownDate.value = "";
+    countdownTime.value = "00:00";
+
+    countdownResult.innerHTML =
+      "<strong>Your countdown will appear here.</strong>";
+  });
+}
+
 
 
 // KIRAEZ - Word Counter
