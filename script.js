@@ -3431,6 +3431,117 @@ if (profitMarginCard) {
   });
 }
 
+/* KIRAEZ - BREAK-EVEN CALCULATOR */
+
+const breakEvenCard = document.querySelector(
+  '[data-tool="break-even"]'
+);
+
+if (breakEvenCard) {
+  breakEvenCard.innerHTML = `
+    <div class="tool-icon">📊</div>
+    <h3>Break-Even Calculator</h3>
+    <p>Calculate the sales volume and revenue needed to break even.</p>
+
+    <div class="calculator">
+
+      <label for="breakFixed">Fixed Costs</label>
+      <input type="number" id="breakFixed" placeholder="Example: 5000" min="0" step="any">
+
+      <label for="breakSelling">Selling Price per Unit</label>
+      <input type="number" id="breakSelling" placeholder="Example: 100" min="0" step="any">
+
+      <label for="breakVariable">Variable Cost per Unit</label>
+      <input type="number" id="breakVariable" placeholder="Example: 60" min="0" step="any">
+
+      <button type="button" id="breakCalculate">
+        Calculate Break-Even
+      </button>
+
+      <button type="button" id="breakClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="breakResult" aria-live="polite">
+        Your break-even result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const breakFixed = document.getElementById("breakFixed");
+  const breakSelling = document.getElementById("breakSelling");
+  const breakVariable = document.getElementById("breakVariable");
+  const breakCalculate = document.getElementById("breakCalculate");
+  const breakClear = document.getElementById("breakClear");
+  const breakResult = document.getElementById("breakResult");
+
+  breakCalculate.addEventListener("click", function () {
+    const fixed = Number(breakFixed.value);
+    const selling = Number(breakSelling.value);
+    const variable = Number(breakVariable.value);
+
+    if (
+      breakFixed.value.trim() === "" ||
+      breakSelling.value.trim() === "" ||
+      breakVariable.value.trim() === "" ||
+      !Number.isFinite(fixed) ||
+      !Number.isFinite(selling) ||
+      !Number.isFinite(variable) ||
+      fixed < 0 ||
+      selling < 0 ||
+      variable < 0
+    ) {
+      breakResult.textContent =
+        "Please enter valid values. Negative values are not allowed.";
+      return;
+    }
+
+    if (selling <= variable) {
+      breakResult.textContent =
+        "Break-even cannot be reached. Selling price must be higher than variable cost.";
+      return;
+    }
+
+    const contribution = selling - variable;
+    const exactUnits = fixed / contribution;
+    const breakEvenUnits = Math.ceil(exactUnits);
+    const breakEvenRevenue = breakEvenUnits * selling;
+
+    breakResult.className = "break-even-result";
+
+    breakResult.innerHTML = `
+      <div class="break-even-summary">
+
+        <div>
+          <span>Contribution per Unit</span>
+          <strong>${contribution.toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>Break-Even Units</span>
+          <strong>${breakEvenUnits.toLocaleString("en-US")}</strong>
+        </div>
+
+        <div>
+          <span>Break-Even Sales Revenue</span>
+          <strong>${breakEvenRevenue.toFixed(2)}</strong>
+        </div>
+
+      </div>
+    `;
+  });
+
+  breakClear.addEventListener("click", function () {
+    breakFixed.value = "";
+    breakSelling.value = "";
+    breakVariable.value = "";
+
+    breakResult.className = "";
+    breakResult.textContent =
+      "Your break-even result will appear here.";
+  });
+}
 
 // Scientific Calculator
 const scientificCard = document.querySelector('[data-tool="scientific"]');

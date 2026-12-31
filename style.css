@@ -1894,3 +1894,56 @@ nav a:hover {
   font-size: 20px;
   overflow-wrap: anywhere;
 }
+/* KIRAEZ - BREAK-EVEN CALCULATOR */
+
+.tool-card[data-tool="break-even"] #breakClear {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.tool-card[data-tool="break-even"] #breakClear:hover {
+  background: #f5f8ff;
+}
+
+.tool-card[data-tool="break-even"] #breakResult {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #245ca8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.break-even-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.break-even-summary div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.break-even-summary span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.break-even-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: #2878f0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
