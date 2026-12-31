@@ -3543,6 +3543,162 @@ if (breakEvenCard) {
   });
 }
 
+
+/* KIRAEZ - SALES TAX CALCULATOR */
+
+const salesTaxCard = document.querySelector(
+  '[data-tool="sales-tax"]'
+);
+
+if (salesTaxCard) {
+  salesTaxCard.innerHTML = `
+    <div class="tool-icon">🧾</div>
+    <h3>Sales Tax Calculator</h3>
+    <p>Calculate sales tax, final price and price before tax.</p>
+
+    <div class="calculator">
+
+      <label for="salesTaxMode">Calculation Mode</label>
+      <select id="salesTaxMode">
+        <option value="add">Add Tax</option>
+        <option value="remove">Remove Tax</option>
+      </select>
+
+      <label for="salesTaxPrice" id="salesTaxPriceLabel">
+        Original Price
+      </label>
+      <input
+        type="number"
+        id="salesTaxPrice"
+        placeholder="Example: 100"
+        min="0"
+        step="any"
+      >
+
+      <label for="salesTaxRate">Tax Rate (%)</label>
+      <input
+        type="number"
+        id="salesTaxRate"
+        placeholder="Example: 10"
+        min="0"
+        step="any"
+      >
+
+      <button type="button" id="salesTaxCalculate">
+        Calculate Sales Tax
+      </button>
+
+      <button type="button" id="salesTaxClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="salesTaxResult" aria-live="polite">
+        Your sales tax result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const salesTaxMode = document.getElementById("salesTaxMode");
+  const salesTaxPrice = document.getElementById("salesTaxPrice");
+  const salesTaxRate = document.getElementById("salesTaxRate");
+  const salesTaxPriceLabel = document.getElementById("salesTaxPriceLabel");
+  const salesTaxCalculate = document.getElementById("salesTaxCalculate");
+  const salesTaxClear = document.getElementById("salesTaxClear");
+  const salesTaxResult = document.getElementById("salesTaxResult");
+
+  salesTaxMode.addEventListener("change", function () {
+    salesTaxPriceLabel.textContent =
+      salesTaxMode.value === "add"
+        ? "Original Price"
+        : "Final Price Including Tax";
+
+    salesTaxPrice.placeholder =
+      salesTaxMode.value === "add"
+        ? "Example: 100"
+        : "Example: 110";
+
+    salesTaxResult.className = "";
+    salesTaxResult.textContent =
+      "Your sales tax result will appear here.";
+  });
+
+  salesTaxCalculate.addEventListener("click", function () {
+    const price = Number(salesTaxPrice.value);
+    const rate = Number(salesTaxRate.value);
+
+    if (
+      salesTaxPrice.value.trim() === "" ||
+      salesTaxRate.value.trim() === "" ||
+      !Number.isFinite(price) ||
+      !Number.isFinite(rate) ||
+      price < 0 ||
+      rate < 0
+    ) {
+      salesTaxResult.textContent =
+        "Please enter valid price and tax rate. Negative values are not allowed.";
+      return;
+    }
+
+    let taxAmount;
+    let finalPrice;
+    let priceBeforeTax;
+
+    if (salesTaxMode.value === "add") {
+      priceBeforeTax = price;
+      taxAmount = price * rate / 100;
+      finalPrice = price + taxAmount;
+    } else {
+      finalPrice = price;
+      priceBeforeTax = price / (1 + rate / 100);
+      taxAmount = finalPrice - priceBeforeTax;
+    }
+
+    salesTaxResult.className = "sales-tax-result";
+
+    salesTaxResult.innerHTML = `
+      <div class="sales-tax-summary">
+
+        <div>
+          <span>Price Before Tax</span>
+          <strong>${priceBeforeTax.toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>Tax Rate</span>
+          <strong>${rate.toFixed(2)}%</strong>
+        </div>
+
+        <div>
+          <span>Tax Amount</span>
+          <strong>${taxAmount.toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>Final Price Including Tax</span>
+          <strong>${finalPrice.toFixed(2)}</strong>
+        </div>
+
+      </div>
+    `;
+  });
+
+  salesTaxClear.addEventListener("click", function () {
+    salesTaxMode.value = "add";
+    salesTaxPrice.value = "";
+    salesTaxRate.value = "";
+
+    salesTaxPriceLabel.textContent = "Original Price";
+    salesTaxPrice.placeholder = "Example: 100";
+
+    salesTaxResult.className = "";
+    salesTaxResult.textContent =
+      "Your sales tax result will appear here.";
+  });
+}
+
+
+
 // Scientific Calculator
 const scientificCard = document.querySelector('[data-tool="scientific"]');
 

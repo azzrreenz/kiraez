@@ -1947,3 +1947,73 @@ nav a:hover {
   font-size: 20px;
   overflow-wrap: anywhere;
 }
+/* KIRAEZ - SALES TAX CALCULATOR */
+
+.tool-card[data-tool="sales-tax"] #salesTaxMode {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #17243b;
+  outline: none;
+  cursor: pointer;
+}
+
+.tool-card[data-tool="sales-tax"] #salesTaxMode:focus {
+  border-color: #2878f0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.tool-card[data-tool="sales-tax"] #salesTaxClear {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.tool-card[data-tool="sales-tax"] #salesTaxClear:hover {
+  background: #f5f8ff;
+}
+
+.tool-card[data-tool="sales-tax"] #salesTaxResult {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #245ca8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.sales-tax-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.sales-tax-summary div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.sales-tax-summary span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sales-tax-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: #2878f0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
