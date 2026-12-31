@@ -2590,6 +2590,165 @@ if (bmrCard) {
   });
 }
 
+/* KIRAEZ - BODY FAT CALCULATOR */
+
+const bodyFatCard = document.querySelector('[data-tool="body-fat"]');
+
+if (bodyFatCard) {
+  bodyFatCard.innerHTML = `
+    <div class="tool-icon">🧍</div>
+    <h3>Body Fat Calculator</h3>
+    <p>Estimate your body fat percentage using body measurements.</p>
+
+    <div class="calculator">
+
+      <label for="bodyFatGender">Gender</label>
+      <select id="bodyFatGender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="bodyFatAge">Age (years)</label>
+      <input type="number" id="bodyFatAge" placeholder="Example: 30" min="1" step="1">
+
+      <label for="bodyFatHeight">Height (cm)</label>
+      <input type="number" id="bodyFatHeight" placeholder="Example: 170" min="0" step="any">
+
+      <label for="bodyFatNeck">Neck Circumference (cm)</label>
+      <input type="number" id="bodyFatNeck" placeholder="Example: 38" min="0" step="any">
+
+      <label for="bodyFatWaist">Waist Circumference (cm)</label>
+      <input type="number" id="bodyFatWaist" placeholder="Example: 85" min="0" step="any">
+
+      <div id="bodyFatHipGroup">
+        <label for="bodyFatHip">Hip Circumference (cm)</label>
+        <input type="number" id="bodyFatHip" placeholder="Example: 95" min="0" step="any">
+      </div>
+
+      <button type="button" id="bodyFatCalculate">
+        Calculate Body Fat
+      </button>
+
+      <button type="button" id="bodyFatClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="bodyFatResult" class="body-fat-result" aria-live="polite">
+        Your body fat result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const gender = document.getElementById("bodyFatGender");
+  const age = document.getElementById("bodyFatAge");
+  const height = document.getElementById("bodyFatHeight");
+  const neck = document.getElementById("bodyFatNeck");
+  const waist = document.getElementById("bodyFatWaist");
+  const hip = document.getElementById("bodyFatHip");
+  const hipGroup = document.getElementById("bodyFatHipGroup");
+  const calculate = document.getElementById("bodyFatCalculate");
+  const clear = document.getElementById("bodyFatClear");
+  const result = document.getElementById("bodyFatResult");
+
+  function updateHipField() {
+    hipGroup.style.display =
+      gender.value === "female" ? "block" : "none";
+  }
+
+  gender.addEventListener("change", updateHipField);
+  updateHipField();
+
+  calculate.addEventListener("click", function () {
+    const a = Number(age.value);
+    const h = Number(height.value);
+    const n = Number(neck.value);
+    const w = Number(waist.value);
+    const p = Number(hip.value);
+
+    if (
+      age.value.trim() === "" ||
+      height.value.trim() === "" ||
+      neck.value.trim() === "" ||
+      waist.value.trim() === "" ||
+      (gender.value === "female" && hip.value.trim() === "") ||
+      !Number.isFinite(a) ||
+      !Number.isFinite(h) ||
+      !Number.isFinite(n) ||
+      !Number.isFinite(w) ||
+      (gender.value === "female" && !Number.isFinite(p)) ||
+      a <= 0 ||
+      !Number.isInteger(a) ||
+      h <= 0 ||
+      n <= 0 ||
+      w <= 0 ||
+      (gender.value === "female" && p <= 0)
+    ) {
+      result.textContent = "Please enter valid measurement values.";
+      return;
+    }
+
+    if (
+      (gender.value === "male" && w <= n) ||
+      (gender.value === "female" && (w + p) <= n)
+    ) {
+      result.textContent = "Please check your body measurements.";
+      return;
+    }
+
+    let bodyFat;
+
+    if (gender.value === "male") {
+      bodyFat =
+        495 /
+        (1.0324 -
+          0.19077 * Math.log10(w - n) +
+          0.15456 * Math.log10(h)) -
+        450;
+    } else {
+      bodyFat =
+        495 /
+        (1.29579 -
+          0.35004 * Math.log10(w + p - n) +
+          0.22100 * Math.log10(h)) -
+        450;
+    }
+
+    if (!Number.isFinite(bodyFat) || bodyFat < 0 || bodyFat > 75) {
+      result.textContent = "Unable to calculate. Please check your measurements.";
+      return;
+    }
+
+    result.className = "body-fat-result";
+
+    result.innerHTML = `
+      <div class="body-fat-summary">
+        <div>
+          <span>Estimated Body Fat</span>
+          <strong>${bodyFat.toFixed(2)}%</strong>
+        </div>
+      </div>
+      <p class="body-fat-note">
+        This is an estimate using the U.S. Navy circumference method.
+        Actual body fat may vary.
+      </p>
+    `;
+  });
+
+  clear.addEventListener("click", function () {
+  gender.value = "male";
+  age.value = "";
+  height.value = "";
+  neck.value = "";
+  waist.value = "";
+  hip.value = "";
+
+  updateHipField();
+
+  result.className = "body-fat-result";
+  result.textContent = "Your body fat result will appear here.";
+});
+}
 
 
 
