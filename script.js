@@ -3169,6 +3169,148 @@ if (amortizationSection.style.display === "block") {
 
 }
 
+
+/* KIRAEZ - COMPOUND INTEREST CALCULATOR */
+
+const compoundInterestCard = document.querySelector(
+  '[data-tool="compound-interest"]'
+);
+
+if (compoundInterestCard) {
+  compoundInterestCard.innerHTML = `
+    <div class="tool-icon">📈</div>
+    <h3>Compound Interest Calculator</h3>
+    <p>Calculate investment growth with compound interest and regular contributions.</p>
+
+    <div class="calculator">
+
+      <label for="compoundInitial">Initial Investment</label>
+      <input type="number" id="compoundInitial" placeholder="Example: 10000" min="0" step="any">
+
+      <label for="compoundMonthly">Monthly Contribution</label>
+      <input type="number" id="compoundMonthly" placeholder="Example: 500" min="0" step="any">
+
+      <label for="compoundRate">Annual Interest Rate (%)</label>
+      <input type="number" id="compoundRate" placeholder="Example: 5" min="0" step="any">
+
+      <label for="compoundYears">Investment Period (Years)</label>
+      <input type="number" id="compoundYears" placeholder="Example: 10" min="1" step="1">
+
+      <label for="compoundFrequency">Compound Frequency</label>
+      <select id="compoundFrequency">
+        <option value="1">Annually</option>
+        <option value="2">Semi-annually</option>
+        <option value="4">Quarterly</option>
+        <option value="12" selected>Monthly</option>
+        <option value="365">Daily</option>
+      </select>
+
+      <button type="button" id="compoundCalculate">
+        Calculate Compound Interest
+      </button>
+
+      <button type="button" id="compoundClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="compoundResult" aria-live="polite">
+        Your compound interest result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const compoundInitial = document.getElementById("compoundInitial");
+  const compoundMonthly = document.getElementById("compoundMonthly");
+  const compoundRate = document.getElementById("compoundRate");
+  const compoundYears = document.getElementById("compoundYears");
+  const compoundFrequency = document.getElementById("compoundFrequency");
+  const compoundCalculate = document.getElementById("compoundCalculate");
+  const compoundClear = document.getElementById("compoundClear");
+  const compoundResult = document.getElementById("compoundResult");
+
+  compoundCalculate.addEventListener("click", function () {
+    const initial = Number(compoundInitial.value);
+    const monthly = Number(compoundMonthly.value);
+    const annualRate = Number(compoundRate.value);
+    const years = Number(compoundYears.value);
+    const frequency = Number(compoundFrequency.value);
+
+    if (
+      compoundInitial.value.trim() === "" ||
+      compoundMonthly.value.trim() === "" ||
+      compoundRate.value.trim() === "" ||
+      compoundYears.value.trim() === "" ||
+      !Number.isFinite(initial) ||
+      !Number.isFinite(monthly) ||
+      !Number.isFinite(annualRate) ||
+      !Number.isFinite(years) ||
+      initial < 0 ||
+      monthly < 0 ||
+      annualRate < 0 ||
+      years <= 0 ||
+      !Number.isInteger(years)
+    ) {
+      compoundResult.textContent =
+        "Please enter valid investment details.";
+      return;
+    }
+
+    const totalMonths = years * 12;
+    const monthlyRate = annualRate === 0
+      ? 0
+      : Math.pow(
+          1 + annualRate / 100 / frequency,
+          frequency / 12
+        ) - 1;
+
+    let balance = initial;
+
+    for (let month = 1; month <= totalMonths; month++) {
+      balance = balance * (1 + monthlyRate);
+      balance += monthly;
+    }
+
+    const totalContributions = initial + monthly * totalMonths;
+    const interestEarned = balance - totalContributions;
+
+    compoundResult.className = "compound-result";
+
+    compoundResult.innerHTML = `
+      <div class="compound-summary">
+        <div>
+          <span>Total Investment</span>
+          <strong>${totalContributions.toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>Interest Earned</span>
+          <strong>${interestEarned.toFixed(2)}</strong>
+        </div>
+
+        <div class="compound-final">
+          <span>Final Balance</span>
+          <strong>${balance.toFixed(2)}</strong>
+        </div>
+      </div>
+      <small>Monthly contributions are added at the end of each month.</small>
+    `;
+  });
+
+  compoundClear.addEventListener("click", function () {
+    compoundInitial.value = "";
+    compoundMonthly.value = "";
+    compoundRate.value = "";
+    compoundYears.value = "";
+    compoundFrequency.value = "12";
+
+    compoundResult.className = "";
+    compoundResult.textContent =
+      "Your compound interest result will appear here.";
+  });
+}
+
+
 // Scientific Calculator
 const scientificCard = document.querySelector('[data-tool="scientific"]');
 

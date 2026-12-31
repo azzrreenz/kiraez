@@ -632,7 +632,9 @@ nav a:hover {
 #bmiResult.bmi-result.obese {
   background: #ffe8e8;
   color: #d12f2f;
-}/* KIRAEZ - UNIT CONVERTER DESIGN */
+}
+
+/* KIRAEZ - UNIT CONVERTER DESIGN */
 
 #unitType,
 #unitFrom,
@@ -664,7 +666,9 @@ nav a:hover {
   border-radius: 8px;
   font-weight: 700;
   line-height: 1.6;
-}/* UNIT CONVERTER SWAP BUTTON */
+}
+
+/* UNIT CONVERTER SWAP BUTTON */
 
 .unit-swap-btn {
   display: block;
@@ -681,7 +685,9 @@ nav a:hover {
 .unit-swap-btn:hover {
   background: #2878f0;
   color: #ffffff;
-}/* LOAN AMORTIZATION TABLE */
+}
+
+/* LOAN AMORTIZATION TABLE */
 
 .amortization-scroll {
   width: 100%;
@@ -1748,4 +1754,89 @@ nav a:hover {
   .tool-card[data-tool="working-days"] .working-weekdays {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+/* KIRAEZ - COMPOUND INTEREST CALCULATOR */
+
+.tool-card[data-tool="compound-interest"] #compoundFrequency {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #17243b;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.tool-card[data-tool="compound-interest"] #compoundFrequency:focus {
+  border-color: #2878f0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.tool-card[data-tool="compound-interest"] #compoundClear {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.tool-card[data-tool="compound-interest"] #compoundClear:hover {
+  background: #f5f8ff;
+}
+
+.tool-card[data-tool="compound-interest"] #compoundResult {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #245ca8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.compound-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.compound-summary div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.compound-summary span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.compound-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: #2878f0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.compound-summary .compound-final {
+  border: 1px solid #dce8ff;
+}
+
+.tool-card[data-tool="compound-interest"] #compoundResult small {
+  display: block;
+  margin-top: 12px;
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 400;
 }
