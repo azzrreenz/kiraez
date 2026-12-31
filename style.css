@@ -1840,3 +1840,57 @@ nav a:hover {
   font-size: 11px;
   font-weight: 400;
 }
+
+/* KIRAEZ - PROFIT MARGIN CALCULATOR */
+
+.tool-card[data-tool="profit-margin"] #profitClear {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.tool-card[data-tool="profit-margin"] #profitClear:hover {
+  background: #f5f8ff;
+}
+
+.tool-card[data-tool="profit-margin"] #profitResult {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #245ca8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.profit-summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.profit-summary div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.profit-summary span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.profit-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: #2878f0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}

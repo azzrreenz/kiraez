@@ -3311,6 +3311,127 @@ if (compoundInterestCard) {
 }
 
 
+/* KIRAEZ - PROFIT MARGIN CALCULATOR */
+
+const profitMarginCard = document.querySelector(
+  '[data-tool="profit-margin"]'
+);
+
+if (profitMarginCard) {
+  profitMarginCard.innerHTML = `
+    <div class="tool-icon">💹</div>
+    <h3>Profit Margin Calculator</h3>
+    <p>Calculate profit, profit margin and markup based on cost and selling price.</p>
+
+    <div class="calculator">
+
+      <label for="profitCost">Cost Price</label>
+      <input type="number" id="profitCost" placeholder="Example: 60" min="0" step="any">
+
+      <label for="profitSelling">Selling Price</label>
+      <input type="number" id="profitSelling" placeholder="Example: 100" min="0" step="any">
+
+      <button type="button" id="profitCalculate">
+        Calculate Profit Margin
+      </button>
+
+      <button type="button" id="profitClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="profitResult" aria-live="polite">
+        Your profit margin result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const profitCost = document.getElementById("profitCost");
+  const profitSelling = document.getElementById("profitSelling");
+  const profitCalculate = document.getElementById("profitCalculate");
+  const profitClear = document.getElementById("profitClear");
+  const profitResult = document.getElementById("profitResult");
+
+  profitCalculate.addEventListener("click", function () {
+    const cost = Number(profitCost.value);
+    const selling = Number(profitSelling.value);
+
+    if (
+      profitCost.value.trim() === "" ||
+      profitSelling.value.trim() === "" ||
+      !Number.isFinite(cost) ||
+      !Number.isFinite(selling) ||
+      cost < 0 ||
+      selling < 0
+    ) {
+      profitResult.textContent =
+        "Please enter valid cost and selling prices.";
+      return;
+    }
+
+    const profit = selling - cost;
+
+    const profitMargin = selling > 0
+      ? (profit / selling) * 100
+      : null;
+
+    const markup = cost > 0
+      ? (profit / cost) * 100
+      : null;
+
+    const profitLabel = profit >= 0
+      ? "Profit Amount"
+      : "Loss Amount";
+
+    profitResult.className = "profit-result";
+
+    profitResult.innerHTML = `
+      <div class="profit-summary">
+
+        <div>
+          <span>Cost Price</span>
+          <strong>${cost.toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>Selling Price</span>
+          <strong>${selling.toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>${profitLabel}</span>
+          <strong>${Math.abs(profit).toFixed(2)}</strong>
+        </div>
+
+        <div>
+          <span>Profit Margin</span>
+          <strong>${profitMargin === null
+            ? "N/A"
+            : profitMargin.toFixed(2) + "%"}</strong>
+        </div>
+
+        <div>
+          <span>Markup</span>
+          <strong>${markup === null
+            ? "N/A"
+            : markup.toFixed(2) + "%"}</strong>
+        </div>
+
+      </div>
+    `;
+  });
+
+  profitClear.addEventListener("click", function () {
+    profitCost.value = "";
+    profitSelling.value = "";
+
+    profitResult.className = "";
+    profitResult.textContent =
+      "Your profit margin result will appear here.";
+  });
+}
+
+
 // Scientific Calculator
 const scientificCard = document.querySelector('[data-tool="scientific"]');
 
