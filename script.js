@@ -67,7 +67,7 @@ const discountCard = document.querySelector('[data-tool="discount"]');
 
 if (discountCard) {
   discountCard.innerHTML = `
-    <div class="tool-icon">%</div>
+    <div class="tool-icon">🏷️</div>
     <h3>Discount Calculator</h3>
     <p>Calculate your savings and final price.</p>
 
@@ -2156,7 +2156,7 @@ const wordFrequencyCard = document.querySelector(
 
 if (wordFrequencyCard) {
   wordFrequencyCard.innerHTML = `
-    <div class="tool-icon">📊</div>
+    <div class="tool-icon">🔤</div>
     <h3>Word Frequency Counter</h3>
     <p>Count how often each word appears in your text.</p>
 
@@ -2486,6 +2486,111 @@ bmiResult.innerHTML = `
     bmiResult.textContent = "Your BMI result will appear here.";
 });
 }
+
+
+/* KIRAEZ - BMR CALCULATOR */
+
+const bmrCard = document.querySelector('[data-tool="bmr"]');
+
+if (bmrCard) {
+  bmrCard.innerHTML = `
+    <div class="tool-icon">🔥</div>
+    <h3>BMR Calculator</h3>
+    <p>Calculate your Basal Metabolic Rate based on age, gender, height and weight.</p>
+
+    <div class="calculator">
+
+      <label for="bmrGender">Gender</label>
+      <select id="bmrGender">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+
+      <label for="bmrAge">Age (years)</label>
+      <input type="number" id="bmrAge" placeholder="Example: 30" min="1" step="1">
+
+      <label for="bmrWeight">Weight (kg)</label>
+      <input type="number" id="bmrWeight" placeholder="Example: 70" min="0" step="any">
+
+      <label for="bmrHeight">Height (cm)</label>
+      <input type="number" id="bmrHeight" placeholder="Example: 170" min="0" step="any">
+
+      <button type="button" id="bmrCalculate">
+        Calculate BMR
+      </button>
+
+      <button type="button" id="bmrClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="bmrResult" aria-live="polite">
+        Your BMR result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const bmrGender = document.getElementById("bmrGender");
+  const bmrAge = document.getElementById("bmrAge");
+  const bmrWeight = document.getElementById("bmrWeight");
+  const bmrHeight = document.getElementById("bmrHeight");
+  const bmrCalculate = document.getElementById("bmrCalculate");
+  const bmrClear = document.getElementById("bmrClear");
+  const bmrResult = document.getElementById("bmrResult");
+
+  bmrCalculate.addEventListener("click", function () {
+    const age = Number(bmrAge.value);
+    const weight = Number(bmrWeight.value);
+    const height = Number(bmrHeight.value);
+
+    if (
+      bmrAge.value.trim() === "" ||
+      bmrWeight.value.trim() === "" ||
+      bmrHeight.value.trim() === "" ||
+      !Number.isFinite(age) ||
+      !Number.isFinite(weight) ||
+      !Number.isFinite(height) ||
+      age <= 0 ||
+      !Number.isInteger(age) ||
+      weight <= 0 ||
+      height <= 0
+    ) {
+      bmrResult.textContent =
+        "Please enter valid age, weight and height values.";
+      return;
+    }
+
+    const bmr = bmrGender.value === "male"
+      ? (10 * weight) + (6.25 * height) - (5 * age) + 5
+      : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+
+    bmrResult.className = "bmr-result";
+
+    bmrResult.innerHTML = `
+      <div class="bmr-summary">
+        <div>
+          <span>Estimated BMR</span>
+          <strong>${bmr.toFixed(2)} kcal/day</strong>
+        </div>
+      </div>
+      <p class="bmr-note">
+        This is an estimate of the calories your body uses at rest.
+      </p>
+    `;
+  });
+
+  bmrClear.addEventListener("click", function () {
+    bmrGender.value = "male";
+    bmrAge.value = "";
+    bmrWeight.value = "";
+    bmrHeight.value = "";
+
+    bmrResult.className = "";
+    bmrResult.textContent = "Your BMR result will appear here.";
+  });
+}
+
+
 
 
 /* KIRAEZ - UNIT CONVERTER */

@@ -2017,3 +2017,75 @@ nav a:hover {
   font-size: 20px;
   overflow-wrap: anywhere;
 }
+
+/* KIRAEZ - BMR CALCULATOR */
+
+.tool-card[data-tool="bmr"] #bmrGender {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #ffffff;
+  color: #17243b;
+  outline: none;
+  cursor: pointer;
+}
+
+.tool-card[data-tool="bmr"] #bmrGender:focus {
+  border-color: #2878f0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.tool-card[data-tool="bmr"] #bmrClear {
+  background: #ffffff;
+  color: #2878f0;
+  border: 1px solid #dce3ed;
+}
+
+.tool-card[data-tool="bmr"] #bmrClear:hover {
+  background: #f5f8ff;
+}
+
+.tool-card[data-tool="bmr"] #bmrResult {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 12px;
+  padding: 14px;
+  min-height: 55px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #245ca8;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.bmr-summary div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.bmr-summary span {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.bmr-summary strong {
+  display: block;
+  margin-top: 5px;
+  color: #2878f0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.bmr-note {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+}
