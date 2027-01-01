@@ -2750,6 +2750,93 @@ if (bodyFatCard) {
 });
 }
 
+/* KIRAEZ - WATER INTAKE CALCULATOR */
+
+const waterCard = document.querySelector('[data-tool="water-intake"]');
+
+if (waterCard) {
+  waterCard.innerHTML = `
+    <div class="tool-icon">💧</div>
+    <h3>Water Intake Calculator</h3>
+    <p>Estimate your daily water intake based on your body weight.</p>
+
+    <div class="calculator">
+
+      <label for="waterWeight">Weight (kg)</label>
+      <input type="number" id="waterWeight"
+        placeholder="Example: 70" min="0" step="any">
+
+      <button type="button" id="waterCalculate">
+        Calculate Water Intake
+      </button>
+
+      <button type="button" id="waterClear"
+        class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="waterResult" class="water-result" aria-live="polite">
+        Your water intake result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const weight = document.getElementById("waterWeight");
+  const calculate = document.getElementById("waterCalculate");
+  const clear = document.getElementById("waterClear");
+  const result = document.getElementById("waterResult");
+
+  calculate.addEventListener("click", function () {
+    const kg = Number(weight.value);
+
+    if (
+      weight.value.trim() === "" ||
+      !Number.isFinite(kg) ||
+      kg <= 0
+    ) {
+      result.textContent = "Please enter a valid weight.";
+      return;
+    }
+
+    const minimum = kg * 30;
+    const maximum = kg * 35;
+
+    const minLitres = minimum / 1000;
+    const maxLitres = maximum / 1000;
+
+    const minGlasses = Math.round(minimum / 250);
+    const maxGlasses = Math.round(maximum / 250);
+
+    result.className = "water-result";
+
+    result.innerHTML = `
+      <div class="water-summary">
+        <div>
+          <span>Estimated Daily Water Intake</span>
+          <strong>${minLitres.toFixed(2)} – ${maxLitres.toFixed(2)} L</strong>
+        </div>
+      </div>
+
+      <p class="water-note">
+        Approximately ${minGlasses} – ${maxGlasses} glasses
+        (250 ml each).
+      </p>
+
+      <p class="water-note">
+        This is a general estimate. Actual fluid needs vary
+        with activity, climate and health conditions.
+      </p>
+    `;
+  });
+
+  clear.addEventListener("click", function () {
+    weight.value = "";
+    result.className = "water-result";
+    result.textContent = "Your water intake result will appear here.";
+  });
+}
+
 
 
 /* KIRAEZ - UNIT CONVERTER */

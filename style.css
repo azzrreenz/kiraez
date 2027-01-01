@@ -2137,3 +2137,35 @@ nav a:hover {
   font-size: 12px;
   line-height: 1.5;
 }
+/* WATER INTAKE CALCULATOR */
+
+.tool-card[data-tool="water-intake"] .water-result {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2878f0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tool-card[data-tool="water-intake"] .water-summary span {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.tool-card[data-tool="water-intake"] .water-summary strong {
+  display: block;
+  color: #2878f0;
+  font-size: 20px;
+}
+
+.tool-card[data-tool="water-intake"] .water-note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: #526174;
+  line-height: 1.5;
+}
