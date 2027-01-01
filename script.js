@@ -2837,6 +2837,185 @@ if (waterCard) {
   });
 }
 
+/* KIRAEZ - MACRONUTRIENT CALCULATOR */
+
+const macroCard = document.querySelector('[data-tool="macronutrient"]');
+
+if (macroCard) {
+  macroCard.innerHTML = `
+    <div class="tool-icon">🥗</div>
+    <h3>Macronutrient Calculator</h3>
+    <p>Calculate your daily protein, carbohydrate and fat intake based on your calorie target.</p>
+
+    <div class="calculator">
+
+      <label for="macroCalories">Daily Calories (kcal)</label>
+      <input type="number" id="macroCalories"
+        placeholder="Example: 2000" min="1" step="any">
+
+      <label for="macroGoal">Goal</label>
+      <select id="macroGoal">
+        <option value="balanced">Balanced</option>
+        <option value="weight-loss">Weight Loss</option>
+        <option value="muscle-gain">Muscle Gain</option>
+        <option value="custom">Custom Ratio</option>
+      </select>
+
+      <div id="macroCustomGroup" style="display:none;">
+
+        <label for="macroProtein">Protein (%)</label>
+        <input type="number" id="macroProtein" placeholder="Example: 25" min="0" step="any">
+
+        <label for="macroCarbs">Carbohydrates (%)</label>
+        <input type="number" id="macroCarbs" placeholder="Example: 45" min="0" step="any">
+
+        <label for="macroFat">Fat (%)</label>
+        <input type="number" id="macroFat" placeholder="Example: 30" min="0" step="any">
+
+      </div>
+
+      <button type="button" id="macroCalculate">
+        Calculate Macros
+      </button>
+
+      <button type="button" id="macroClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="macroResult" class="macro-result" aria-live="polite">
+        Your macronutrient result will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const calories = document.getElementById("macroCalories");
+  const goal = document.getElementById("macroGoal");
+  const customGroup = document.getElementById("macroCustomGroup");
+  const proteinInput = document.getElementById("macroProtein");
+  const carbsInput = document.getElementById("macroCarbs");
+  const fatInput = document.getElementById("macroFat");
+  const calculate = document.getElementById("macroCalculate");
+  const clear = document.getElementById("macroClear");
+  const result = document.getElementById("macroResult");
+
+  function updateCustomFields() {
+    customGroup.style.display =
+      goal.value === "custom" ? "block" : "none";
+  }
+
+  goal.addEventListener("change", updateCustomFields);
+
+  calculate.addEventListener("click", function () {
+    const totalCalories = Number(calories.value);
+
+    if (
+      calories.value.trim() === "" ||
+      !Number.isFinite(totalCalories) ||
+      totalCalories <= 0
+    ) {
+      result.textContent = "Please enter valid daily calories.";
+      return;
+    }
+
+    let proteinPercent;
+    let carbsPercent;
+    let fatPercent;
+
+    if (goal.value === "balanced") {
+      proteinPercent = 25;
+      carbsPercent = 45;
+      fatPercent = 30;
+    } else if (goal.value === "weight-loss") {
+      proteinPercent = 30;
+      carbsPercent = 40;
+      fatPercent = 30;
+    } else if (goal.value === "muscle-gain") {
+      proteinPercent = 30;
+      carbsPercent = 45;
+      fatPercent = 25;
+    } else {
+      if (
+        proteinInput.value.trim() === "" ||
+        carbsInput.value.trim() === "" ||
+        fatInput.value.trim() === ""
+      ) {
+        result.textContent = "Please enter all custom percentages.";
+        return;
+      }
+
+      proteinPercent = Number(proteinInput.value);
+      carbsPercent = Number(carbsInput.value);
+      fatPercent = Number(fatInput.value);
+
+      if (
+        !Number.isFinite(proteinPercent) ||
+        !Number.isFinite(carbsPercent) ||
+        !Number.isFinite(fatPercent) ||
+        proteinPercent < 0 ||
+        carbsPercent < 0 ||
+        fatPercent < 0 ||
+        proteinPercent > 100 ||
+        carbsPercent > 100 ||
+        fatPercent > 100 ||
+        Math.abs(proteinPercent + carbsPercent + fatPercent - 100) > 0.000001
+      ) {
+        result.textContent = "Custom percentages must total exactly 100%.";
+        return;
+      }
+    }
+
+    const proteinGrams = totalCalories * proteinPercent / 100 / 4;
+    const carbsGrams = totalCalories * carbsPercent / 100 / 4;
+    const fatGrams = totalCalories * fatPercent / 100 / 9;
+
+    result.className = "macro-result";
+
+    result.innerHTML = `
+      <div class="macro-summary">
+        <div>
+          <span>Daily Calorie Target</span>
+          <strong>${totalCalories.toFixed(0)} kcal</strong>
+        </div>
+
+        <div>
+          <span>Protein (${proteinPercent}%)</span>
+          <strong>${proteinGrams.toFixed(1)} g</strong>
+        </div>
+
+        <div>
+          <span>Carbohydrates (${carbsPercent}%)</span>
+          <strong>${carbsGrams.toFixed(1)} g</strong>
+        </div>
+
+        <div>
+          <span>Fat (${fatPercent}%)</span>
+          <strong>${fatGrams.toFixed(1)} g</strong>
+        </div>
+      </div>
+
+      <p class="macro-note">
+        This is a general macronutrient estimate based on your selected ratio.
+      </p>
+    `;
+  });
+
+  clear.addEventListener("click", function () {
+    calories.value = "";
+    goal.value = "balanced";
+    proteinInput.value = "";
+    carbsInput.value = "";
+    fatInput.value = "";
+
+    updateCustomFields();
+
+    result.className = "macro-result";
+    result.textContent = "Your macronutrient result will appear here.";
+  });
+
+  updateCustomFields();
+}
+
 
 
 /* KIRAEZ - UNIT CONVERTER */
