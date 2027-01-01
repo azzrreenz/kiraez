@@ -3016,6 +3016,139 @@ if (macroCard) {
   updateCustomFields();
 }
 
+/* KIRAEZ - BLOOD PRESSURE & PULSE CHECKER */
+
+const bpCard = document.querySelector('[data-tool="blood-pressure"]');
+
+if (bpCard) {
+  bpCard.innerHTML = `
+    <div class="tool-icon">❤️</div>
+    <h3>Blood Pressure & Pulse Checker</h3>
+    <p>Check your blood pressure readings and resting pulse rate.</p>
+
+    <div class="calculator">
+
+      <label for="bpSystolic">Systolic (mmHg)</label>
+      <input type="number" id="bpSystolic"
+        placeholder="Example: 120" min="1" step="1">
+
+      <label for="bpDiastolic">Diastolic (mmHg)</label>
+      <input type="number" id="bpDiastolic"
+        placeholder="Example: 80" min="1" step="1">
+
+      <label for="bpPulse">Resting Pulse (BPM)</label>
+      <input type="number" id="bpPulse"
+        placeholder="Example: 72" min="1" step="1">
+
+      <button type="button" id="bpCalculate">
+        Check Reading
+      </button>
+
+      <button type="button" id="bpClear" class="clear-calculator-btn">
+        Clear
+      </button>
+
+      <div id="bpResult" class="bp-result" aria-live="polite">
+        Your blood pressure and pulse results will appear here.
+      </div>
+
+    </div>
+  `;
+
+  const systolic = document.getElementById("bpSystolic");
+  const diastolic = document.getElementById("bpDiastolic");
+  const pulse = document.getElementById("bpPulse");
+  const calculate = document.getElementById("bpCalculate");
+  const clear = document.getElementById("bpClear");
+  const result = document.getElementById("bpResult");
+
+  calculate.addEventListener("click", function () {
+    const sys = Number(systolic.value);
+    const dia = Number(diastolic.value);
+    const bpm = Number(pulse.value);
+
+    if (
+      systolic.value.trim() === "" ||
+      diastolic.value.trim() === "" ||
+      pulse.value.trim() === "" ||
+      !Number.isFinite(sys) ||
+      !Number.isFinite(dia) ||
+      !Number.isFinite(bpm) ||
+      !Number.isInteger(sys) ||
+      !Number.isInteger(dia) ||
+      !Number.isInteger(bpm) ||
+      sys <= 0 ||
+      dia <= 0 ||
+      bpm <= 0
+    ) {
+      result.textContent = "Please enter valid reading values.";
+      return;
+    }
+
+    if (
+      sys < 50 || sys > 300 ||
+      dia < 30 || dia > 200 ||
+      bpm < 20 || bpm > 250
+    ) {
+      result.textContent = "Please check your readings and enter realistic values.";
+      return;
+    }
+
+    if (sys <= dia) {
+      result.textContent = "Systolic must be higher than diastolic.";
+      return;
+    }
+
+    let bpCategory;
+
+    if (sys >= 140 || dia >= 90) {
+      bpCategory = "High Blood Pressure – Stage 2";
+    } else if (sys >= 130 || dia >= 80) {
+      bpCategory = "High Blood Pressure – Stage 1";
+    } else if (sys >= 120 && dia < 80) {
+      bpCategory = "Elevated Blood Pressure";
+    } else {
+      bpCategory = "Normal Blood Pressure";
+    }
+
+    const pulseCategory =
+      bpm < 60
+        ? "Below typical resting range"
+        : bpm <= 100
+          ? "Within typical resting range"
+          : "Above typical resting range";
+
+    result.className = "bp-result";
+
+    result.innerHTML = `
+      <div class="bp-summary">
+        <span>Blood Pressure Reading</span>
+        <strong>${sys}/${dia} mmHg</strong>
+        <p>${bpCategory}</p>
+
+        <span>Resting Pulse</span>
+        <strong>${bpm} BPM</strong>
+        <p>${pulseCategory}</p>
+      </div>
+
+      <p class="bp-note">
+        This is an informational reading guide, not a medical diagnosis.
+        A single measurement cannot confirm a blood pressure condition.
+      </p>
+    `;
+  });
+
+  clear.addEventListener("click", function () {
+    systolic.value = "";
+    diastolic.value = "";
+    pulse.value = "";
+
+    result.className = "bp-result";
+    result.textContent =
+      "Your blood pressure and pulse results will appear here.";
+  });
+}
+
 
 
 /* KIRAEZ - UNIT CONVERTER */

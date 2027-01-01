@@ -2219,3 +2219,55 @@ nav a:hover {
   font-weight: 400;
   color: #526174;
 }
+/* BLOOD PRESSURE & PULSE CHECKER */
+
+.tool-card[data-tool="blood-pressure"] .calculator input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background: #ffffff;
+  color: #17243b;
+}
+
+.tool-card[data-tool="blood-pressure"] .calculator input:focus {
+  border-color: #2878f0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.tool-card[data-tool="blood-pressure"] .bp-result {
+  margin-top: 15px;
+  padding: 14px;
+  border-radius: 8px;
+  background: #edf4ff;
+  color: #2878f0;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tool-card[data-tool="blood-pressure"] .bp-summary span {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.tool-card[data-tool="blood-pressure"] .bp-summary strong {
+  display: block;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.tool-card[data-tool="blood-pressure"] .bp-summary p {
+  margin: 0 0 14px;
+  color: #17243b;
+}
+
+.tool-card[data-tool="blood-pressure"] .bp-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: #526174;
+}
