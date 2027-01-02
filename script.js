@@ -5035,3 +5035,420 @@ backToTopButton.addEventListener("click", function () {
         behavior: "smooth"
     });
 });
+
+
+// KIRAEZ - Absolute Value Function Analyzer
+
+const absoluteValueCard = document.querySelector(
+    '[data-tool="absolute-value"]'
+);
+
+if (absoluteValueCard) {
+    absoluteValueCard.innerHTML = `
+        <div class="tool-icon">|x|</div>
+        <h3>Absolute Value Function Analyzer</h3>
+        <p>Analyze absolute value functions, including vertex, domain, range, intercepts and graph.</p>
+
+        <div class="calculator">
+
+            <label for="absoluteFunction">Function</label>
+            <input
+                type="text"
+                id="absoluteFunction"
+                placeholder="Example: 2|x - 3| + 4"
+            >
+
+            <label for="absoluteAnalysisType">Analysis Type</label>
+            <select id="absoluteAnalysisType">
+                <option value="vertex">Vertex</option>
+                <option value="axis">Axis of Symmetry</option>
+                <option value="domain">Domain</option>
+                <option value="range">Range</option>
+                <option value="xintercept">X-Intercept</option>
+                <option value="yintercept">Y-Intercept</option>
+                <option value="minimum">Minimum</option>
+                <option value="maximum">Maximum</option>
+                <option value="object">Object (Find f(x))</option>
+                <option value="image">Image (Find x)</option>
+            </select>
+
+            <div id="absoluteExtraInputs"></div>
+
+            <button id="absoluteAnalyzeBtn" type="button">
+                Analyze Function
+            </button>
+
+            <button id="absoluteClearBtn" type="button">
+                Clear
+            </button>
+
+            <div id="absoluteResult" aria-live="polite">
+                Your result will appear here.
+            </div>
+
+            <div id="absoluteGraph"></div>
+
+        </div>
+    `;
+}
+
+if (absoluteValueCard) {
+    const functionInput = document.getElementById("absoluteFunction");
+    const analysisType = document.getElementById("absoluteAnalysisType");
+    const extraInputs = document.getElementById("absoluteExtraInputs");
+    const analyzeBtn = document.getElementById("absoluteAnalyzeBtn");
+    const clearBtn = document.getElementById("absoluteClearBtn");
+    const resultBox = document.getElementById("absoluteResult");
+    const graphBox = document.getElementById("absoluteGraph");
+
+    // Dynamic input fields
+    analysisType.addEventListener("change", function () {
+        const type = analysisType.value;
+
+        if (type === "object") {
+            extraInputs.innerHTML = `
+                <label for="absoluteX">Enter x (Object)</label>
+                <input type="number" id="absoluteX" step="any" placeholder="Example: 5">
+            `;
+        } else if (type === "image") {
+            extraInputs.innerHTML = `
+                <label for="absoluteY">Enter y (Image)</label>
+                <input type="number" id="absoluteY" step="any" placeholder="Example: 8">
+            `;
+        } else if (type === "domain") {
+            extraInputs.innerHTML = `
+                <label for="absoluteLower">Lower Bound</label>
+                <input type="number" id="absoluteLower" step="any" placeholder="Example: -5">
+
+                <label for="absoluteUpper">Upper Bound</label>
+                <input type="number" id="absoluteUpper" step="any" placeholder="Example: 5">
+            `;
+        } else {
+            extraInputs.innerHTML = "";
+        }
+    });
+
+    // Read function: a|bx+c|+d
+    
+
+
+function parseAbsoluteFunction(expression) {
+    const cleaned = expression
+        .replace(/\s+/g, "")
+        .replace(/[−–]/g, "-")
+        .replace(/[＋]/g, "+");
+
+    function parseNumber(value) {
+        const parts = value.split("/");
+
+        if (parts.length === 1) {
+            const number = Number(parts[0]);
+            if (!Number.isFinite(number)) throw new Error();
+            return number;
+        }
+
+        if (parts.length === 2) {
+            const numerator = Number(parts[0]);
+            const denominator = Number(parts[1]);
+
+            if (
+                !Number.isFinite(numerator) ||
+                !Number.isFinite(denominator) ||
+                denominator === 0
+            ) {
+                throw new Error();
+            }
+
+            return numerator / denominator;
+        }
+
+        throw new Error();
+    }
+
+    const numberPattern = String.raw`(?:\d+(?:\.\d*)?|\.\d+)(?:/(?:\d+(?:\.\d*)?|\.\d+))?`;
+
+    const outer = cleaned.match(
+        new RegExp(
+            `^([+-]?${numberPattern})?\\|([^|]+)\\|([+-]${numberPattern})?$`
+        )
+    );
+
+    if (!outer) {
+        throw new Error("Invalid format. Example: 2|x-3|+4");
+    }
+
+    let a, d;
+
+    try {
+        a = outer[1] === undefined ? 1 : parseNumber(outer[1]);
+        d = outer[3] === undefined ? 0 : parseNumber(outer[3]);
+    } catch (error) {
+        throw new Error("Invalid fraction in the function.");
+    }
+
+    const inside = outer[2];
+    const terms = inside.match(/[+-]?[^+-]+/g);
+
+    if (!terms || terms.join("") !== inside) {
+        throw new Error("Invalid expression inside modulus.");
+    }
+
+    let b = 0;
+    let c = 0;
+
+    try {
+        terms.forEach(term => {
+            if (term.includes("x")) {
+                const position = term.indexOf("x");
+
+                if (term.indexOf("x", position + 1) !== -1) {
+                    throw new Error();
+                }
+
+                let coefficient = term.slice(0, position);
+                const denominator = term.slice(position + 1);
+
+                if (coefficient === "" || coefficient === "+") {
+                    coefficient = "1";
+                } else if (coefficient === "-") {
+                    coefficient = "-1";
+                }
+
+                let value = parseNumber(coefficient);
+
+                if (denominator !== "") {
+                    if (!denominator.startsWith("/")) throw new Error();
+                    value /= parseNumber(denominator.slice(1));
+                }
+
+                b += value;
+            } else {
+                c += parseNumber(term);
+            }
+        });
+    } catch (error) {
+        throw new Error("Invalid linear expression or fraction inside modulus.");
+    }
+
+    if (![a, b, c, d].every(Number.isFinite) || b === 0) {
+        throw new Error("Invalid coefficients. The coefficient of x cannot be zero.");
+    }
+
+    const h = -c / b;
+    const k = d;
+
+    return {
+        a, b, c, d, h, k,
+        f: x => a * Math.abs(b * x + c) + d
+    };
+}
+
+
+
+
+    function formatNumber(value) {
+        if (Math.abs(value) < 1e-10) return "0";
+        return Number(value.toFixed(8)).toString();
+    }
+
+    // Analyze button
+    analyzeBtn.addEventListener("click", function () {
+        try {
+            const fn = parseAbsoluteFunction(functionInput.value);
+            const { a, h, k, f } = fn;
+            const type = analysisType.value;
+
+            let answer = "";
+
+            if (type === "vertex") {
+                answer = `Vertex: (${formatNumber(h)}, ${formatNumber(k)})`;
+            }
+
+            else if (type === "axis") {
+                answer = `Axis of Symmetry: x = ${formatNumber(h)}`;
+            }
+
+            else if (type === "range") {
+                if (a > 0) {
+                    answer = `Range: y ≥ ${formatNumber(k)}`;
+                } else if (a < 0) {
+                    answer = `Range: y ≤ ${formatNumber(k)}`;
+                } else {
+                    answer = `Range: y = ${formatNumber(k)}`;
+                }
+            }
+
+            else if (type === "minimum") {
+                answer = a > 0
+                    ? `Minimum value: ${formatNumber(k)} at x = ${formatNumber(h)}`
+                    : a === 0
+                        ? `Constant value: ${formatNumber(k)}`
+                        : "No minimum value. The function decreases without bound.";
+            }
+
+            else if (type === "maximum") {
+                answer = a < 0
+                    ? `Maximum value: ${formatNumber(k)} at x = ${formatNumber(h)}`
+                    : a === 0
+                        ? `Constant value: ${formatNumber(k)}`
+                        : "No maximum value. The function increases without bound.";
+            }
+
+            else if (type === "xintercept") {
+                if (a === 0) {
+                    answer = k === 0
+                        ? "Every real x is an x-intercept."
+                        : "No x-intercept.";
+                } else {
+                    const value = -k / a;
+
+                    if (value < 0) {
+                        answer = "No real x-intercept.";
+                    } else {
+                        const distance = value / Math.abs(fn.b);
+                        const x1 = h - distance;
+                        const x2 = h + distance;
+
+                        answer = distance === 0
+                            ? `X-Intercept: (${formatNumber(h)}, 0)`
+                            : `X-Intercepts: (${formatNumber(x1)}, 0) and (${formatNumber(x2)}, 0)`;
+                    }
+                }
+            }
+
+            else if (type === "yintercept") {
+                answer = `Y-Intercept: (0, ${formatNumber(f(0))})`;
+            }
+
+            else if (type === "object") {
+                const x = Number(document.getElementById("absoluteX").value);
+
+                if (document.getElementById("absoluteX").value.trim() === "") {
+                    throw new Error("Please enter an x value.");
+                }
+
+                answer = `f(${formatNumber(x)}) = ${formatNumber(f(x))}`;
+            }
+
+            else if (type === "image") {
+                const yInput = document.getElementById("absoluteY");
+                const y = Number(yInput.value);
+
+                if (yInput.value.trim() === "") {
+                    throw new Error("Please enter a y value.");
+                }
+
+                if (a === 0) {
+                    answer = y === k
+                        ? "Every real x gives this image."
+                        : "No solution.";
+                } else {
+                    const distanceValue = (y - k) / a;
+
+                    if (distanceValue < 0) {
+                        answer = "No real x value gives this image.";
+                    } else {
+                        const distance = distanceValue / Math.abs(fn.b);
+                        const x1 = h - distance;
+                        const x2 = h + distance;
+
+                        answer = distance === 0
+                            ? `Image: x = ${formatNumber(h)}`
+                            : `Image: x = ${formatNumber(x1)} or x = ${formatNumber(x2)}`;
+                    }
+                }
+            }
+
+            else if (type === "domain") {
+                const lowerInput = document.getElementById("absoluteLower");
+                const upperInput = document.getElementById("absoluteUpper");
+
+                const lower = Number(lowerInput.value);
+                const upper = Number(upperInput.value);
+
+                if (
+                    lowerInput.value.trim() === "" ||
+                    upperInput.value.trim() === "" ||
+                    lower >= upper
+                ) {
+                    throw new Error("Enter valid lower and upper bounds. Lower must be smaller than upper.");
+                }
+
+                const y1 = f(lower);
+                const y2 = f(upper);
+
+                const minimum = a >= 0
+                    ? (h >= lower && h <= upper ? k : Math.min(y1, y2))
+                    : Math.min(y1, y2);
+
+                const maximum = a <= 0
+                    ? (h >= lower && h <= upper ? k : Math.max(y1, y2))
+                    : Math.max(y1, y2);
+
+                answer = `Domain: ${formatNumber(lower)} ≤ x ≤ ${formatNumber(upper)}\nRange: ${formatNumber(minimum)} ≤ y ≤ ${formatNumber(maximum)}`;
+            }
+
+            resultBox.textContent = answer;
+            drawAbsoluteGraph(fn);
+
+        } catch (error) {
+            resultBox.textContent = error.message;
+            graphBox.innerHTML = "";
+        }
+    });
+
+    // Draw dynamic graph
+    function drawAbsoluteGraph(fn) {
+        const { f, h, k } = fn;
+
+        const left = h - 8;
+        const right = h + 8;
+        const values = [];
+
+        for (let i = 0; i <= 100; i++) {
+            const x = left + (right - left) * i / 100;
+            values.push({ x, y: f(x) });
+        }
+
+        const minY = Math.min(...values.map(p => p.y), k) - 2;
+        const maxY = Math.max(...values.map(p => p.y), k) + 2;
+
+        const width = 320;
+        const height = 220;
+        const pad = 25;
+
+        const sx = x => pad + (x - left) / (right - left) * (width - 2 * pad);
+        const sy = y => height - pad - (y - minY) / (maxY - minY) * (height - 2 * pad);
+
+        const path = values.map((p, i) =>
+            `${i === 0 ? "M" : "L"} ${sx(p.x)} ${sy(p.y)}`
+        ).join(" ");
+
+        graphBox.innerHTML = `
+            <svg viewBox="0 0 ${width} ${height}" role="img"
+                 aria-label="Absolute value function graph"
+                 style="width:100%;max-width:420px;display:block;margin:20px auto;">
+                <line x1="${pad}" y1="${sy(0)}" x2="${width-pad}" y2="${sy(0)}"
+                      stroke="#9aa7b8" stroke-width="1"/>
+                <line x1="${sx(0)}" y1="${pad}" x2="${sx(0)}" y2="${height-pad}"
+                      stroke="#9aa7b8" stroke-width="1"/>
+                <line x1="${sx(h)}" y1="${pad}" x2="${sx(h)}" y2="${height-pad}"
+                      stroke="#94a3b8" stroke-dasharray="4 4"/>
+                <path d="${path}" fill="none" stroke="#2878f0"
+                      stroke-width="3" stroke-linecap="round"/>
+                <circle cx="${sx(h)}" cy="${sy(k)}" r="4" fill="#e05252"/>
+                <text x="${sx(h)+7}" y="${sy(k)-8}" font-size="10" fill="#17243b">
+                    (${formatNumber(h)}, ${formatNumber(k)})
+                </text>
+            </svg>
+        `;
+    }
+
+    clearBtn.addEventListener("click", function () {
+        functionInput.value = "";
+        extraInputs.innerHTML = "";
+        analysisType.value = "vertex";
+        resultBox.textContent = "Your result will appear here.";
+        graphBox.innerHTML = "";
+    });
+}

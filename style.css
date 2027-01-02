@@ -354,7 +354,7 @@ nav a:hover {
   border-radius: 8px;
   background: #edf4ff;
   color: #155dcc;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.9;
 }
 
@@ -369,11 +369,11 @@ nav a:hover {
 
 #ageResult {
   margin-top: 18px;
-  padding: 16px;
+  padding: 14px;
   border-radius: 8px;
   background: #edf4ff;
   color: #155dcc;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -389,11 +389,11 @@ nav a:hover {
 
 #dateResult {
   margin-top: 18px;
-  padding: 16px;
+  padding: 14px;
   border-radius: 8px;
   background: #edf4ff;
   color: #155dcc;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.8;
 }
 
@@ -605,8 +605,8 @@ nav a:hover {
 }/* BMI Result - Consistent Design */
 
 #bmiResult {
-  margin-top: 15px;
-  padding: 16px;
+  margin-top: 18px;
+  padding: 14px;
   background: #edf4ff;
   color: #2463b5;
   border-radius: 8px;
@@ -801,7 +801,7 @@ nav a:hover {
 #loanResult,
 #settlementResult,
 #extraResult {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -809,7 +809,7 @@ nav a:hover {
 #loanResult strong,
 #settlementResult strong,
 #extraResult strong {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
 }
 .scientific-calculator {
@@ -1353,13 +1353,13 @@ nav a:hover {
 
 
 #dateCalculatorResult {
-  margin-top: 15px;
-  padding: 15px;
+  margin-top: 18px;
+  padding: 14px;
   min-height: 53px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   line-height: 1.6;
   box-sizing: border-box;
   overflow-wrap: anywhere;
@@ -1385,8 +1385,8 @@ nav a:hover {
 #clearDateCalculatorBtn:hover {
   background: #f5f8ff;
 }#dateCalculatorResult .date-placeholder {
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
 }
 /* World Clock Converter */
@@ -1577,8 +1577,8 @@ nav a:hover {
   min-height: 55px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
   box-sizing: border-box;
@@ -1709,8 +1709,8 @@ nav a:hover {
   min-height: 55px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
   box-sizing: border-box;
@@ -1797,7 +1797,7 @@ nav a:hover {
   border-radius: 8px;
   background: #edf4ff;
   color: #245ca8;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -1837,7 +1837,7 @@ nav a:hover {
   display: block;
   margin-top: 12px;
   color: #64748b;
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 400;
 }
 
@@ -1863,7 +1863,7 @@ nav a:hover {
   border-radius: 8px;
   background: #edf4ff;
   color: #245ca8;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -1916,7 +1916,7 @@ nav a:hover {
   border-radius: 8px;
   background: #edf4ff;
   color: #245ca8;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -1986,7 +1986,7 @@ nav a:hover {
   border-radius: 8px;
   background: #edf4ff;
   color: #245ca8;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -2051,13 +2051,13 @@ nav a:hover {
   display: block;
   width: 100%;
   box-sizing: border-box;
-  margin-top: 12px;
+  margin-top: 18px;
   padding: 14px;
   min-height: 55px;
   border-radius: 8px;
   background: #edf4ff;
   color: #245ca8;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -2110,12 +2110,12 @@ nav a:hover {
 }
 
 .tool-card[data-tool="body-fat"] .body-fat-result {
-  margin-top: 15px;
+  margin-top: 18px;
   padding: 14px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -2140,12 +2140,12 @@ nav a:hover {
 /* WATER INTAKE CALCULATOR */
 
 .tool-card[data-tool="water-intake"] .water-result {
-  margin-top: 15px;
+  margin-top: 18px;
   padding: 14px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -2190,12 +2190,12 @@ nav a:hover {
 }
 
 .tool-card[data-tool="macronutrient"] .macro-result {
-  margin-top: 15px;
+  margin-top: 18px;
   padding: 14px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -2238,12 +2238,12 @@ nav a:hover {
 }
 
 .tool-card[data-tool="blood-pressure"] .bp-result {
-  margin-top: 15px;
+  margin-top: 18px;
   padding: 14px;
   border-radius: 8px;
   background: #edf4ff;
-  color: #2878f0;
-  font-size: 13px;
+  color: #155dcc;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -2334,4 +2334,95 @@ nav a:hover {
   padding: 12px 14px;
   color: #526174;
   font-size: 13px;
+}
+
+
+/* ABSOLUTE VALUE FUNCTION ANALYZER */
+
+.tool-card[data-tool="absolute-value"] #absoluteFunction,
+.tool-card[data-tool="absolute-value"] #absoluteExtraInputs input,
+.tool-card[data-tool="absolute-value"] #absoluteAnalysisType {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: #ffffff;
+    color: #17243b;
+}
+
+.tool-card[data-tool="absolute-value"] #absoluteFunction:focus,
+.tool-card[data-tool="absolute-value"] #absoluteExtraInputs input:focus,
+.tool-card[data-tool="absolute-value"] #absoluteAnalysisType:focus {
+    border-color: #2878f0;
+    box-shadow: 0 0 0 3px rgba(40, 120, 240, 0.1);
+}
+
+.tool-card[data-tool="absolute-value"] #absoluteAnalysisType {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.tool-card[data-tool="absolute-value"] #absoluteAnalyzeBtn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2878f0;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tool-card[data-tool="absolute-value"] #absoluteClearBtn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #2878f0;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.tool-card[data-tool="absolute-value"] #absoluteAnalyzeBtn:hover {
+    background: #1d65d8;
+}
+
+.tool-card[data-tool="absolute-value"] #absoluteClearBtn:hover {
+    background: #edf4ff;
+}
+
+
+
+.tool-card[data-tool="absolute-value"] #absoluteResult {
+    margin-top: 18px;
+    padding: 14px;
+    border-radius: 8px;
+    background: #edf4ff;
+    color: #155dcc;
+    font-size: 15px;
+    font-weight: 700;
+    min-height: 48px;
+}
+
+
+
+.tool-card[data-tool="absolute-value"] #absoluteGraph {
+    width: 100%;
+    margin-top: 15px;
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .tool-card[data-tool="absolute-value"] #absoluteFunction,
+    .tool-card[data-tool="absolute-value"] #absoluteExtraInputs input,
+    .tool-card[data-tool="absolute-value"] #absoluteAnalysisType {
+        font-size: 14px;
+    }
 }
