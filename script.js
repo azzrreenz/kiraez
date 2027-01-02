@@ -3151,7 +3151,8 @@ if (bpCard) {
 
 
 
-/* KIRAEZ - UNIT CONVERTER */
+
+/* KIRAEZ - UNIT CONVERTER 19 CATEGORIES */
 
 const unitCard = document.querySelector('[data-tool="unit-converter"]');
 
@@ -3159,38 +3160,49 @@ if (unitCard) {
   unitCard.innerHTML = `
     <div class="tool-icon">📏</div>
     <h3>Unit Converter</h3>
-    <p>Convert length, weight and temperature units easily.</p>
+    <p>Convert everyday measurement units quickly and easily.</p>
 
     <div class="calculator">
-      <label for="unitType">Conversion Type</label>
-      <select id="unitType">
-        <option value="length">Length</option>
-        <option value="weight">Weight</option>
-        <option value="temperature">Temperature</option>
-      </select>
+
+      <label for="unitTypeSearch">Conversion Type</label>
+
+      <div class="unit-search-wrapper">
+        <input
+          type="search"
+          id="unitTypeSearch"
+          placeholder="Search conversion type..."
+          autocomplete="off"
+        >
+        <div id="unitTypeSuggestions" class="unit-type-suggestions"></div>
+      </div>
 
       <label for="unitValue">Enter Value</label>
-      <input type="number" id="unitValue" placeholder="Example: 100" step="any">
+      <input type="number" id="unitValue"
+        placeholder="Example: 100" step="any">
 
       <label for="unitFrom">From</label>
       <select id="unitFrom"></select>
 
-<button id="unitSwap" type="button" class="unit-swap-btn">
-  ⇅ Swap Units
-</button>
+      <button id="unitSwap" type="button" class="unit-swap-btn">
+        ⇅ Swap Units
+      </button>
+
       <label for="unitTo">To</label>
       <select id="unitTo"></select>
 
       <button id="unitConvert" type="button">Convert</button>
-      <button id="unitClear" type="button" class="clear-calculator-btn">Clear</button>
+      <button id="unitClear" type="button"
+        class="clear-calculator-btn">Clear</button>
 
-      <div id="unitResult" aria-live="polite">
+      <div id="unitResult" class="unit-result" aria-live="polite">
         Your conversion result will appear here.
       </div>
+
     </div>
   `;
 
-  const unitType = document.getElementById("unitType");
+  const unitTypeSearch = document.getElementById("unitTypeSearch");
+  const unitSuggestions = document.getElementById("unitTypeSuggestions");
   const unitValue = document.getElementById("unitValue");
   const unitFrom = document.getElementById("unitFrom");
   const unitTo = document.getElementById("unitTo");
@@ -3199,49 +3211,262 @@ if (unitCard) {
   const unitClear = document.getElementById("unitClear");
   const unitResult = document.getElementById("unitResult");
 
-  const unitOptions = {
-    length: [
-      ["mm", "Millimeter"],
-      ["cm", "Centimeter"],
-      ["m", "Meter"],
-      ["km", "Kilometer"],
-      ["inch", "Inch"],
-      ["ft", "Foot"]
-    ],
-    weight: [
-      ["mg", "Milligram"],
-      ["g", "Gram"],
-      ["kg", "Kilogram"],
-      ["lb", "Pound"],
-      ["oz", "Ounce"]
-    ],
-    temperature: [
-      ["c", "Celsius"],
-      ["f", "Fahrenheit"],
-      ["k", "Kelvin"]
-    ]
-  };
-
-  const unitFactors = {
+  const unitData = {
     length: {
-      mm: 0.001,
-      cm: 0.01,
-      m: 1,
-      km: 1000,
-      inch: 0.0254,
-      ft: 0.3048
+      name: "Length",
+      units: [
+        ["mm", "Millimeter", 0.001],
+        ["cm", "Centimeter", 0.01],
+        ["m", "Meter", 1],
+        ["km", "Kilometer", 1000],
+        ["inch", "Inch", 0.0254],
+        ["ft", "Foot", 0.3048],
+        ["yd", "Yard", 0.9144],
+        ["mi", "Mile", 1609.344]
+      ]
     },
+
     weight: {
-      mg: 0.000001,
-      g: 0.001,
-      kg: 1,
-      lb: 0.45359237,
-      oz: 0.028349523125
+      name: "Weight",
+      units: [
+        ["mg", "Milligram", 0.000001],
+        ["g", "Gram", 0.001],
+        ["kg", "Kilogram", 1],
+        ["tonne", "Metric Tonne", 1000],
+        ["lb", "Pound", 0.45359237],
+        ["oz", "Ounce", 0.028349523125]
+      ]
+    },
+
+    temperature: {
+      name: "Temperature",
+      units: [
+        ["c", "Celsius"],
+        ["f", "Fahrenheit"],
+        ["k", "Kelvin"]
+      ]
+    },
+
+    area: {
+      name: "Area",
+      units: [
+        ["mm2", "Square Millimeter", 0.000001],
+        ["cm2", "Square Centimeter", 0.0001],
+        ["m2", "Square Meter", 1],
+        ["km2", "Square Kilometer", 1000000],
+        ["ha", "Hectare", 10000],
+        ["acre", "Acre", 4046.8564224],
+        ["ft2", "Square Foot", 0.09290304]
+      ]
+    },
+
+    volume: {
+      name: "Volume",
+      units: [
+        ["ml", "Milliliter", 0.001],
+        ["l", "Liter", 1],
+        ["m3", "Cubic Meter", 1000],
+        ["cm3", "Cubic Centimeter", 0.001],
+        ["gal", "US Gallon", 3.785411784],
+        ["qt", "US Quart", 0.946352946],
+        ["cup", "US Cup", 0.2365882365],
+        ["floz", "US Fluid Ounce", 0.0295735295625]
+      ]
+    },
+
+    speed: {
+      name: "Speed",
+      units: [
+        ["ms", "Meter per Second", 1],
+        ["kmh", "Kilometer per Hour", 0.2777777778],
+        ["mph", "Mile per Hour", 0.44704],
+        ["knot", "Knot", 0.5144444444],
+        ["fts", "Foot per Second", 0.3048]
+      ]
+    },
+
+    time: {
+      name: "Time",
+      units: [
+        ["ms", "Millisecond", 0.001],
+        ["sec", "Second", 1],
+        ["min", "Minute", 60],
+        ["hr", "Hour", 3600],
+        ["day", "Day", 86400],
+        ["week", "Week", 604800],
+        ["year", "Year (365 Days)", 31536000]
+      ]
+    },
+
+    storage: {
+      name: "Data Storage",
+      units: [
+        ["bit", "Bit", 1],
+        ["byte", "Byte", 8],
+        ["kb", "Kilobyte", 8000],
+        ["mb", "Megabyte", 8000000],
+        ["gb", "Gigabyte", 8000000000],
+        ["tb", "Terabyte", 8000000000000]
+      ]
+    },
+
+    fuel: {
+      name: "Fuel Economy",
+      units: [
+        ["kml", "Kilometer per Liter"],
+        ["mpg", "Miles per US Gallon"],
+        ["l100", "Liter per 100 Kilometers"]
+      ]
+    },
+
+    cooking: {
+      name: "Cooking",
+      units: [
+        ["ml", "Milliliter", 1],
+        ["l", "Liter", 1000],
+        ["tsp", "Teaspoon (US)", 4.92892159375],
+        ["tbsp", "Tablespoon (US)", 14.78676478125],
+        ["floz", "Fluid Ounce (US)", 29.5735295625],
+        ["cup", "Cup (US)", 236.5882365],
+        ["pint", "Pint (US)", 473.176473],
+        ["quart", "Quart (US)", 946.352946]
+      ]
+    },
+
+    energy: {
+      name: "Energy",
+      units: [
+        ["j", "Joule", 1],
+        ["kj", "Kilojoule", 1000],
+        ["cal", "Calorie", 4.184],
+        ["kcal", "Kilocalorie", 4184],
+        ["wh", "Watt-hour", 3600],
+        ["kwh", "Kilowatt-hour", 3600000],
+        ["btu", "British Thermal Unit", 1055.05585262]
+      ]
+    },
+
+    pressure: {
+      name: "Pressure",
+      units: [
+        ["pa", "Pascal", 1],
+        ["kpa", "Kilopascal", 1000],
+        ["mpa", "Megapascal", 1000000],
+        ["bar", "Bar", 100000],
+        ["atm", "Atmosphere", 101325],
+        ["psi", "PSI", 6894.757293],
+        ["mmhg", "mmHg", 133.322387]
+      ]
+    },
+
+    power: {
+      name: "Power",
+      units: [
+        ["w", "Watt", 1],
+        ["kw", "Kilowatt", 1000],
+        ["mw", "Megawatt", 1000000],
+        ["hp", "Horsepower", 745.699872],
+        ["ps", "Metric Horsepower", 735.49875]
+      ]
+    },
+
+    angle: {
+      name: "Angle",
+      units: [
+        ["deg", "Degree", 0.017453292519943295],
+        ["rad", "Radian", 1],
+        ["grad", "Gradian", 0.015707963267949],
+        ["turn", "Full Turn", 6.283185307179586]
+      ]
+    },
+
+    frequency: {
+      name: "Frequency",
+      units: [
+        ["hz", "Hertz", 1],
+        ["khz", "Kilohertz", 1000],
+        ["mhz", "Megahertz", 1000000],
+        ["ghz", "Gigahertz", 1000000000]
+      ]
+    },
+
+    electricity: {
+      name: "Electricity",
+      units: [
+        ["mv", "Millivolt", 0.001],
+        ["v", "Volt", 1],
+        ["kv", "Kilovolt", 1000]
+      ]
+    },
+
+    torque: {
+      name: "Torque",
+      units: [
+        ["nm", "Newton Meter", 1],
+        ["knm", "Kilonewton Meter", 1000],
+        ["lbft", "Pound-foot", 1.3558179483],
+        ["lbin", "Pound-inch", 0.112984829]
+      ]
+    },
+
+    density: {
+      name: "Density",
+      units: [
+        ["kgm3", "Kilogram per Cubic Meter", 1],
+        ["gcm3", "Gram per Cubic Centimeter", 1000],
+        ["gml", "Gram per Milliliter", 1000],
+        ["kgL", "Kilogram per Liter", 1000],
+        ["lbft3", "Pound per Cubic Foot", 16.01846337]
+      ]
+    },
+
+    light: {
+      name: "Light",
+      units: [
+        ["lux", "Lux", 1],
+        ["fc", "Foot-candle", 10.7639104167]
+      ]
     }
   };
 
+  let selectedUnitType = "length";
+
+  function resetUnitResult() {
+    unitResult.className = "unit-result";
+    unitResult.textContent =
+      "Your conversion result will appear here.";
+  }
+
+  function showUnitSuggestions() {
+    const query = unitTypeSearch.value.trim().toLowerCase();
+
+    const matches = Object.entries(unitData)
+      .filter(([key, item]) =>
+        item.name.toLowerCase().includes(query)
+      )
+      .slice(0, 19);
+
+    if (!matches.length) {
+      unitSuggestions.innerHTML =
+        '<div class="unit-no-results">No conversion types found.</div>';
+      unitSuggestions.style.display = "block";
+      return;
+    }
+
+    unitSuggestions.innerHTML = matches.map(([key, item]) => `
+      <button
+        type="button"
+        class="unit-type-option"
+        data-unit-type="${key}">
+        ${item.name}
+      </button>
+    `).join("");
+
+    unitSuggestions.style.display = "block";
+  }
+
   function populateUnits() {
-    const options = unitOptions[unitType.value];
+    const options = unitData[selectedUnitType].units;
 
     unitFrom.innerHTML = "";
     unitTo.innerHTML = "";
@@ -3259,48 +3484,93 @@ if (unitCard) {
       unitTo.appendChild(optionTo);
     });
 
-    if (unitType.value === "length") {
-      unitFrom.value = "m";
-      unitTo.value = "cm";
-    } else if (unitType.value === "weight") {
-      unitFrom.value = "kg";
-      unitTo.value = "g";
-    } else {
-      unitFrom.value = "c";
-      unitTo.value = "f";
-    }
+    unitFrom.selectedIndex = 0;
+    unitTo.selectedIndex = options.length > 1 ? 1 : 0;
 
-    unitResult.className = "unit-result";
-    unitResult.textContent = "Your conversion result will appear here.";
+    resetUnitResult();
   }
 
   function convertTemperature(value, from, to) {
     let celsius;
 
-    if (from === "c") {
-      celsius = value;
-    } else if (from === "f") {
-      celsius = (value - 32) * 5 / 9;
-    } else {
-      celsius = value - 273.15;
-    }
+    if (from === "c") celsius = value;
+    else if (from === "f") celsius = (value - 32) * 5 / 9;
+    else celsius = value - 273.15;
 
     if (to === "c") return celsius;
-    if (to === "f") return (celsius * 9 / 5) + 32;
+    if (to === "f") return celsius * 9 / 5 + 32;
     return celsius + 273.15;
   }
 
-  unitType.addEventListener("change", populateUnits);
+  function convertFuel(value, from, to) {
+    let kmPerLiter;
+
+    if (from === "kml") {
+      kmPerLiter = value;
+    } else if (from === "mpg") {
+      kmPerLiter = value * 0.425143707;
+    } else {
+      if (value === 0) return null;
+      kmPerLiter = 100 / value;
+    }
+
+    if (to === "kml") return kmPerLiter;
+    if (to === "mpg") return kmPerLiter / 0.425143707;
+
+    if (kmPerLiter === 0) return null;
+    return 100 / kmPerLiter;
+  }
+
+  function getUnitAnswer(value, from, to) {
+    if (selectedUnitType === "temperature") {
+      if (from === "k" && value < 0) return null;
+      if (to === "k") {
+        const result = convertTemperature(value, from, to);
+        if (result < 0) return null;
+        return result;
+      }
+      return convertTemperature(value, from, to);
+    }
+
+    if (selectedUnitType === "fuel") {
+      return convertFuel(value, from, to);
+    }
+
+    const units = unitData[selectedUnitType].units;
+    const fromUnit = units.find(unit => unit[0] === from);
+    const toUnit = units.find(unit => unit[0] === to);
+
+    if (!fromUnit || !toUnit) return null;
+
+    return value * fromUnit[2] / toUnit[2];
+  }
+
+  unitTypeSearch.addEventListener("focus", showUnitSuggestions);
+  unitTypeSearch.addEventListener("input", showUnitSuggestions);
+
+  unitSuggestions.addEventListener("click", function (event) {
+    const option = event.target.closest(".unit-type-option");
+    if (!option) return;
+
+    selectedUnitType = option.dataset.unitType;
+    unitTypeSearch.value = unitData[selectedUnitType].name;
+    unitSuggestions.style.display = "none";
+
+    populateUnits();
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".unit-search-wrapper")) {
+      unitSuggestions.style.display = "none";
+    }
+  });
+
   unitSwap.addEventListener("click", function () {
-  const currentFrom = unitFrom.value;
-  const currentTo = unitTo.value;
-
-  unitFrom.value = currentTo;
-  unitTo.value = currentFrom;
-
-  unitResult.className = "unit-result";
-  unitResult.textContent = "Your conversion result will appear here.";
-});
+    const temp = unitFrom.value;
+    unitFrom.value = unitTo.value;
+    unitTo.value = temp;
+    resetUnitResult();
+  });
 
   unitConvert.addEventListener("click", function () {
     const value = Number(unitValue.value);
@@ -3308,43 +3578,41 @@ if (unitCard) {
     const to = unitTo.value;
 
     if (unitValue.value.trim() === "" || !Number.isFinite(value)) {
-      unitResult.className = "unit-result";
       unitResult.textContent = "Please enter a valid value.";
       return;
     }
 
-    if (unitType.value === "temperature" && unitFrom.value !== "c" && unitFrom.value !== "f" && unitFrom.value !== "k") {
+    const answer = getUnitAnswer(value, from, to);
+
+    if (answer === null || !Number.isFinite(answer)) {
+      unitResult.textContent =
+        "Please enter a valid value for this conversion.";
       return;
     }
 
-    if (unitType.value === "temperature" && from === "k" && value < 0) {
-      unitResult.textContent = "Kelvin cannot be negative.";
-      return;
-    }
-
-    let answer;
-
-    if (unitType.value === "temperature") {
-      answer = convertTemperature(value, from, to);
-    } else {
-      answer = value * unitFactors[unitType.value][from] /
-        unitFactors[unitType.value][to];
-    }
+    const fromName = unitFrom.options[unitFrom.selectedIndex].text;
+    const toName = unitTo.options[unitTo.selectedIndex].text;
 
     unitResult.className = "unit-result";
     unitResult.innerHTML = `
-      <strong>${value} ${from} = ${Number(answer.toFixed(6))} ${to}</strong>
+      <strong>
+        ${Number(value.toFixed(6))} ${fromName} =
+        ${Number(answer.toFixed(6))} ${toName}
+      </strong>
     `;
   });
 
   unitClear.addEventListener("click", function () {
     unitValue.value = "";
-    unitResult.className = "unit-result";
-    unitResult.textContent = "Your conversion result will appear here.";
+    unitFrom.selectedIndex = 0;
+    unitTo.selectedIndex = unitTo.options.length > 1 ? 1 : 0;
+    resetUnitResult();
   });
 
+  unitTypeSearch.value = "Length";
   populateUnits();
 }
+
 
 
 /* KIRAEZ - LOAN CALCULATOR */
